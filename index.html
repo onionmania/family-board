@@ -540,9 +540,44 @@ db.collection('board').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)r
 }
 </script><style>#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center}
 #gate[hidden],#acct[hidden]{display:none}#gateBody{display:grid;gap:10px;justify-items:stretch;width:min(300px,80vw)}#gateBody p{margin:0 0 4px}
-#gate button,#gate input,#acct button{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit}
+#gate button:not(.u401-b),#gate input,#acct button{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit}
 #gate button.go{background:var(--ink);color:var(--bg);border:0}#gate h1{font-size:22px;margin:0}
 #acct{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:28px 0 24px;font-size:13px;opacity:.75}#acct button{padding:6px 10px}</style>
+<style>/* Lucian UX/UI Prompt #401 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#401 */
+.u401{position:relative;display:grid;justify-items:center;padding:6px 0;--ux-accent:light-dark(#6A57F2,#B7A4FF);--ux-ease:cubic-bezier(.2,.8,.2,1);--ux-spring:cubic-bezier(.34,1.45,.64,1)}
+.u401 *,.u401 *::before,.u401 *::after{box-sizing:border-box}
+.u401-b{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.u401 *,.u401 *::before,.u401 *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+.u401-b{--bg:#FFFFFF;--bd:#747775;--fg:#1F1F1F;--sh:rgba(60,64,67,.32);--bg:light-dark(#FFFFFF,#131314);--bd:light-dark(#747775,#8E918F);--fg:light-dark(#1F1F1F,#E3E3E3);--sh:light-dark(rgba(60,64,67,.32),rgba(0,0,0,.75));position:relative;isolation:isolate;height:40px;display:flex;align-items:center;padding:0 16px 0 12px;border:1px solid var(--bd);border-radius:20px;background:var(--bg);color:var(--fg);font-family:Roboto,"Google Sans",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:14px;font-weight:500;letter-spacing:.25px;white-space:nowrap;box-shadow:0 0 0 0 transparent;transition:transform .5s var(--ux-spring),box-shadow .3s var(--ux-ease)}
+.u401-b::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--fg);opacity:0;transition:opacity .2s}
+.u401-b:hover{transform:translateY(-2px);box-shadow:0 1px 2px var(--sh),0 8px 18px -8px var(--sh)}
+.u401-b:hover::after{opacity:.06}
+.u401-b:active{transform:translateY(0) scale(.95,.92);transition-duration:.12s,.2s;box-shadow:0 1px 2px var(--sh)}
+.u401-b:active::after{opacity:.1}
+.u401 .u401-b:focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.u401-b[aria-busy="true"],.u401-b.is-ok{cursor:default}
+.u401-ic{position:relative;width:20px;height:20px;flex:none;margin-right:10px}
+.u401-ic svg{position:absolute;inset:0;width:20px;height:20px;overflow:visible}
+.u401-g{transition:transform .5s var(--ux-spring),opacity .25s}
+.u401-arc{opacity:0;transform:scale(.35) rotate(-120deg);transition:transform .55s var(--ux-spring),opacity .2s}
+.u401-arc g{transform-origin:10px 10px;animation:u401-spin .9s linear infinite}
+.u401-arc circle{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:8.6 41.7;transition:stroke-dasharray .35s var(--ux-ease)}
+.u401-ck{opacity:0;transform:scale(.4);transition:transform .5s var(--ux-spring),opacity .2s}
+.u401-ck path{fill:none;stroke:#34A853;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18;stroke-dashoffset:18;transition:stroke-dashoffset .4s var(--ux-ease) .08s}
+@keyframes u401-spin{to{transform:rotate(360deg)}}
+.u401-b.is-busy .u401-g,.u401-b.is-ok .u401-g{opacity:0;transform:scale(.3) rotate(90deg)}
+.u401-b.is-busy .u401-arc{opacity:1;transform:none}
+.u401-b.is-ok .u401-arc{opacity:0;transform:scale(1.5)}
+.u401-b.is-ok .u401-arc circle{stroke-dasharray:0 50.3}
+.u401-b.is-ok .u401-ck{opacity:1;transform:none}
+.u401-b.is-ok .u401-ck path{stroke-dashoffset:0}
+.u401-lb{position:relative;display:grid;grid-template-columns:minmax(0,1fr);overflow-x:clip;transition:width .55s var(--ux-spring)}
+.u401-lb span{grid-area:1/1;justify-self:center;transition:opacity .22s,transform .45s var(--ux-spring),filter .3s}
+.u401-lb .s1,.u401-lb .s2{opacity:0;transform:translateY(9px);filter:blur(2px)}
+.u401-b.is-busy .u401-lb .s0,.u401-b.is-ok .u401-lb .s0,.u401-b.is-ok .u401-lb .s1{opacity:0;transform:translateY(-9px);filter:blur(2px)}
+.u401-b.is-busy .u401-lb .s1,.u401-b.is-ok .u401-lb .s2{opacity:1;transform:none;filter:none}
+.u401-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
 <div id="gate"><h1>family-board</h1><div id="gateBody"><p>불러오는 중…</p></div><p id="gateMsg" role="alert"></p></div>
 <footer id="acct" hidden><span id="famTitle"></span><button type="button" id="imp">기록 가져오기</button><button type="button" id="logout">로그아웃</button><input type="file" id="impFile" accept=".json,application/json" hidden></footer>
 <script type="module">
@@ -578,13 +613,36 @@ return docs}
 
 const gate=$('gate'),msg=t=>{$('gateMsg').textContent=t||''};
 const show=(html)=>{gate.hidden=false;$('gateBody').innerHTML=html;msg('')};
+// Lucian UX/UI Prompt #401 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#401
+const GOOGLE_BTN=`<div class="u401">
+  <button type="button" class="u401-b">
+    <span class="u401-ic" aria-hidden="true">
+      <svg class="u401-g" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      <svg class="u401-arc" viewBox="0 0 20 20"><g><circle cx="10" cy="10" r="8" stroke="#EA4335" stroke-dashoffset="0"/><circle cx="10" cy="10" r="8" stroke="#4285F4" stroke-dashoffset="-12.57"/><circle cx="10" cy="10" r="8" stroke="#34A853" stroke-dashoffset="-25.13"/><circle cx="10" cy="10" r="8" stroke="#FBBC05" stroke-dashoffset="-37.7"/></g></svg>
+      <svg class="u401-ck" viewBox="0 0 20 20"><path d="M4.8 10.4l3.4 3.4 7-7.4"/></svg>
+    </span>
+    <span class="u401-lb"><span class="s0">Google로 시작하기</span><span class="s1" aria-hidden="true">연결 중…</span><span class="s2" aria-hidden="true">로그인됨</span></span>
+  </button>
+  <p class="u401-live" role="status"></p>
+</div>`;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let signing=Promise.resolve();
+// 대기 → 연결 중 → 로그인됨. 버튼 폭은 보이는 글자에 맞춘다
+function googleButton(){
+ const root=$('gateBody').querySelector('.u401'),b=root.querySelector('.u401-b'),lb=root.querySelector('.u401-lb'),live=root.querySelector('.u401-live'),sp=lb.querySelectorAll('span');
+ const state=(cls,k,text)=>{b.classList.remove('is-busy','is-ok');if(cls)b.classList.add(cls);b.toggleAttribute('aria-busy',cls==='is-busy');if(cls==='is-busy')b.setAttribute('aria-busy','true');lb.style.width=sp[k].offsetWidth+'px';live.textContent=text};
+ b.onclick=()=>{if(b.classList.contains('is-busy')||b.classList.contains('is-ok'))return;
+  msg('');lb.style.width=sp[0].offsetWidth+'px';void lb.offsetWidth;state('is-busy',1,'Google에 연결하는 중이에요');
+  signing=signInWithPopup(auth,new GoogleAuthProvider()).then(()=>{state('is-ok',2,'Google 계정으로 로그인했어요');return wait(900)},e=>{state('',0,'');
+   if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/popup-blocked'?'팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.':'로그인하지 못했어요. ('+e.code+')')})};
+}
+
 const ua=navigator.userAgent,inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
 
 function loginScreen(){
  if(inApp){show('<p>앱 안의 브라우저에서는 구글 로그인이 막혀요. Chrome이나 Safari에서 열어 주세요.</p><button class="go" id="ext">다른 브라우저로 열기</button>');
   $('ext').onclick=()=>{if(/KAKAOTALK/i.test(ua))location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);else navigator.clipboard?.writeText(location.href).then(()=>msg('주소를 복사했어요. 브라우저에 붙여 넣어 주세요.'),()=>msg(location.href))};return}
- show('<p>가족의 디데이와 기록을 함께 보는 곳이에요.</p><button class="go" id="login">Google로 시작하기</button>');
- $('login').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>{if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/popup-blocked'?'팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.':'로그인하지 못했어요. ('+e.code+')')});
+ show('<p>가족의 디데이와 기록을 함께 보는 곳이에요.</p>'+GOOGLE_BTN);googleButton();
 }
 function createScreen(u){
  show('<p>우리 가족을 만들어 주세요.</p><input id="famName" maxlength="20" placeholder="예: 햇살네"><button class="go" id="mk">가족 만들기</button><button id="out">다른 계정으로</button>');
@@ -609,5 +667,5 @@ async function start(u){
 $('logout').onclick=async()=>{await signOut(auth);location.reload()};
 let started=false;
 onAuthStateChanged(auth,u=>{if(!u){if(started)return location.reload();return loginScreen()}started=true;
- start(u).catch(e=>{show('<p>불러오지 못했어요.</p><button class="go" id="re">다시 시도</button>');msg(e.code==='permission-denied'?'권한이 없어요. 보안 규칙이 적용됐는지 확인해 주세요.':String(e.code||e));$('re').onclick=()=>location.reload()})});
+ signing.then(()=>start(u)).catch(e=>{show('<p>불러오지 못했어요.</p><button class="go" id="re">다시 시도</button>');msg(e.code==='permission-denied'?'권한이 없어요. 보안 규칙이 적용됐는지 확인해 주세요.':String(e.code||e));$('re').onclick=()=>location.reload()})});
 </script></body></html>

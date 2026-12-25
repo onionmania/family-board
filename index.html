@@ -100,6 +100,11 @@ dialog button.sw{width:40px;height:22px;min-height:22px;padding:0 2px;border:0;b
 #kidB dl{margin:0 0 8px;padding:10px 12px;background:var(--bg);border-radius:12px;font-size:13px}#kidB dl div{display:grid;grid-template-columns:66px 1fr;gap:8px;padding:2px 0}dt{color:var(--sub)}dd{margin:0}#kid dl button{color:var(--ac);font-weight:600;margin-top:6px}
 .vx{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 8px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}.vx:first-of-type{border-top:0}.vx>b{font-size:13px;overflow-wrap:anywhere}.vx>div:not(.vi){display:flex;flex-wrap:wrap;gap:6px}#kid .vx .dot{width:26px;height:26px;font-size:11px;padding:0}#kid .vx .dot:not(.done):not(.now){border-color:var(--sub)}#kid .vx .dot.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ac)}.vi{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:8px 0 2px;padding:8px 12px;background:var(--bg);border-radius:12px;font-size:13px}.vi span{flex:1;min-width:0}.vi small{display:block;color:var(--sub);font-size:12px}#kid .vi button{color:var(--ac);font-weight:600;white-space:nowrap}
 .nil{margin:8px 0 0;font-size:13px;color:var(--sub)}
+.ri.ri-pass{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20width%3D%2716%27%20height%3D%2720%27%20x%3D%274%27%20y%3D%272%27%20rx%3D%272%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2710%27%20r%3D%273%27/%3E%3Cpath%20d%3D%27M9%2017h6%27/%3E%3C/svg%3E")}.ri.ri-chk{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M11%202v2M5%202v2M5%203H4a2%202%200%200%200-2%202v4a6%206%200%200%200%2012%200V5a2%202%200%200%200-2-2h-1M8%2015a6%206%200%200%200%2012%200v-3%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2710%27%20r%3D%272%27/%3E%3C/svg%3E")}:is(.ri-pass,.ri-chk) .ic{display:none}
+#kidB .sch u{font-size:14px;text-decoration:none;color:var(--ac);font-weight:600}#kid section>.sch:last-child{margin-bottom:0}#kid .who{background:var(--track)}
+.lim{font-size:13px;color:var(--sub);margin-bottom:4px}.lim b{color:var(--hot);margin-left:4px}.ck{display:flex;align-items:center;gap:10px;min-height:42px;border-top:1px solid var(--line);font-size:14px}.ck b{flex:1;font-weight:600}.ck em{font-style:normal;font-size:13px;color:var(--sub)}.ck .hot{color:var(--hot)}#kid .ck button,#kid .mk{background:var(--ac);color:var(--card);border-radius:15px;height:30px;padding:0 11px;font-size:13px;font-weight:600}#kid .mk{margin-top:10px;width:100%;height:38px;border-radius:19px}
+.py{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line)}#kid .py .rr{border:0;flex:1}#kid .tk{flex:none;width:26px;height:26px;border:1.5px solid var(--sub);border-radius:50%;display:grid;place-items:center;position:relative}.tk::after{content:"";position:absolute;inset:-9px}.tk svg{width:16px;height:16px;fill:none;stroke:var(--card);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}#kid .py.ok .tk{background:var(--ac);border-color:var(--ac)}.ok .tk svg{opacity:1}#kid .py.ok .rr{color:var(--sub)}.py em{font-variant-numeric:tabular-nums}.py:not(.ok) em{color:var(--ink)}.py b i{font-style:normal;font-size:11px;font-weight:500;color:var(--ac);background:var(--tn2);border-radius:6px;padding:1px 5px;margin-left:6px}
+#kidB h3 span{float:right;font-weight:500;font-size:13px;color:var(--sub)}#kidB{--tn2:light-dark(#E1EAFC,#22335A)}#kidB dl.tot{margin:10px 0 0;padding:0;background:none}#kidB dl.tot div{grid-template-columns:1fr auto}
 </style>
 <div id="note" role="status" hidden></div>
 <div class="wrap">
@@ -153,7 +158,7 @@ heart:['하트','<path fill="#e4404a" d="M50 88Q8 58 10 34Q14 12 34 14Q46 16 50 
 gift:['선물','<rect x="16" y="42" width="68" height="46" rx="4" fill="#4aa8d0"/><rect x="10" y="30" width="80" height="18" rx="4" fill="#2f86ad"/><rect x="43" y="30" width="14" height="58" fill="#ffc414"/><path fill="none" stroke="#ffc414" stroke-width="7" d="M50 30Q20 26 28 13Q42 6 50 30Q58 6 72 13Q80 26 50 30Z"/>'],
 star:['별','<path fill="#ffc414" stroke="#d99500" stroke-width="3" stroke-linejoin="round" d="M50 8L62 36L92 39L69 59L76 89L50 73L24 89L31 59L8 39L38 36Z"/><g fill="#17303d"><circle cx="42" cy="50" r="4"/><circle cx="58" cy="50" r="4"/></g><path d="M43 59Q50 66 57 59" stroke="#17303d" stroke-width="3" fill="none" stroke-linecap="round"/>']};
 
-const CATS=[['fam','가족'],['hou','집'],['tel','인터넷 & 모바일'],['lif','생활'],['mon','돈'],['trp','여행'],['etc','기타']],DEFCAT={child:'fam',school:'fam',home:'hou',newhome:'hou',deal:'hou',phone:'tel',net:'tel',item:'etc'},SINGLE=['child','home','newhome'];
+const CATS=[['fam','가족'],['hou','집'],['tel','인터넷 & 모바일'],['lif','생활'],['mon','돈'],['trp','여행'],['etc','기타']],DEFCAT={child:'fam',school:'fam',home:'hou',newhome:'hou',deal:'hou',phone:'tel',net:'tel',item:'etc',car:'lif',pass:'fam',person:'fam',chk:'fam',who:'fam'},SINGLE=['child','home','newhome'];
 I.home=(()=>{let w='',i=0;const W=(x,y,a,b)=>{const lit=i%5===1;w+=`<rect${lit?` class="win" style="animation-delay:${(i%4)*.7}s"`:''} x="${x}" y="${y}" width="${a}" height="${b}" fill="${lit?'#ffd84d':'#7cc9ec'}"/>`;i++};
 for(let r=0;r<5;r++)for(let c=0;c<3;c++)W(47+c*10,17+r*10,7,6);for(let r=0;r<4;r++)for(let c=0;c<2;c++)W(13+c*12,36+r*10,8,6);W(86,50,5,5);W(86,60,5,5);
 return SV('0 0 100 84',`<rect x="8" y="30" width="30" height="50" fill="#f0d3bd"/><rect x="8" y="30" width="30" height="4" fill="#d9b394"/><rect x="42" y="10" width="38" height="70" fill="#e6bd9c"/><rect x="42" y="10" width="38" height="4" fill="#c99a78"/><rect x="60" y="3" width="2" height="8" fill="#8a6a50"/><rect x="82" y="44" width="12" height="36" fill="#f0d3bd"/>${w}<rect x="55" y="66" width="14" height="14" fill="#2f6f94"/><path d="M0 81H100" stroke="#7fbf68" stroke-width="6"/>`)})();
@@ -176,7 +181,8 @@ const FORMS={
 child:['태어난 날',[[['name','아이 이름이나 별명','text','우리 아들']],[['start','태어난 날',D,,1],['sex','성별 (성장 기준)','select',[['','남아'],['f','여아']]]]]],
 school:['초등학교 입학',[[['end','입학식 날',D,,1]]]],
 home:['지금 사는 집',[[['name','집 이름','text','지금 집']],[['start','집 산 날 (또는 들어온 날)',D,,1]]]],
-newhome:['새로 입주할 집',[[['name','집 이름','text','새집']],[['start','계약한 날',D,,1],['end','입주하는 날',D,,1]]]],
+newhome:['새로 입주할 집',[[['name','집 이름','text','새집'],['price','분양가 (원)','man']],[['start','계약한 날',D,,1],['end','입주하는 날',D,,1]]]],
+car:['자동차',[[['name','차 이름','text','예: 쏘렌토',1]],[['ins','보험사','text'],['insFee','보험료 (원)','money','예: 800,000']],[['insEnd','보험 만기일',D],['chk','정기검사 마감일',D]],[['oil','엔진오일 교체한 날',D],['oilM','교체 주기 (개월)',N,'12']],[['memo','메모','text','예: 타이어 교체, 정비소 번호']]]],
 phone:['모바일',[[['owner','누구 폰','text','나']],[['carrier','통신사','text','예: 헬로모바일'],['plan','요금제명','text']],[['start','가입한 날',D,,1],['end','갈아탈 날',D,,1]],[['fee','지금 요금','money'],['fee2','할인 뒤 요금','money']],[['call','통화','text','무제한'],['sms','문자','text','무제한']],[['dmode','데이터','dmode']],[['net','망','select',[['','선택'],['SKT망','SKT망'],['KT망','KT망'],['LG U+망','LG U+망']]],['gen','세대','select',[['','선택'],['5G','5G'],['LTE','4G (LTE)']]]]]],
 net:['인터넷',[[['name','이름','text','집 인터넷'],['carrier','통신사','isp']],[['plan','상품명','text'],['speed','속도','select',[['','선택'],['100M','100메가'],['500M','500메가'],['1G','1기가'],['2.5G','2.5기가'],['5G','5기가'],['10G','10기가']]]],[['start','가입한 날',D,,1],['end','약정 끝나는 날',D,,1]],[['fee','월 요금','money'],['gift','받은 사은품 (원)','money']],[['bundle','결합 할인 항목','text','예: 휴대폰 2대 결합'],['bundleFee','월 할인 금액 (원)','money','예: 11,000']],[['memo','메모','text','예: 위약금, 고객센터 번호']]]],
 deal:['주택',[[['name','집 이름','text','예: 첫 번째 집',1]],[['start','매수일',D],['end','매도일',D]],[['buy','매수가 (원)','man','5억이면 500,000,000'],['sell','매도가 (원)','man','안 팔았으면 비우기']],[['fee','매수 중개보수 (원)','man'],['sfee','매도 중개보수 (원)','man']],[['tax','취득세 (원)','man','자동 계산·수정 가능'],['interior','인테리어 비용 (원)','man']],[['loanOn','주택담보대출','sw']],[['bank','은행','text'],['loan','대출금 (원)','man']],[['loanStart','대출 실행일',D],['years','대출 기간 (년)',N]],[['firstPay','첫 원금 납입일',D],['unit','회당 원금 (원)','man','비우면 자동']],[['rate','처음 금리 (연 %)',N],['fixYears','고정 기간 (년)',N,'전부 고정이면 비움']],[['cycle','변동 주기 (개월)',N,'6'],['grace','거치 기간 (개월)',N]],[['method','상환 방식','select',[['','원리금균등'],['principal','원금균등'],['bullet','만기일시']]],['prepaid','중도상환 합계 (원)','man']],[['vrates','변동 금리','vr']]]],
@@ -190,6 +196,7 @@ const EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.50
 
 // ── 아이 기록 화면 ─────────────────────────────
 const LU=p=>SV('0 0 24 24',`<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">${p}</g>`);
+I.car=SV('0 0 100 100',ART.car[1]);I.pass=LU('<rect width="16" height="20" x="4" y="2" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>');
 I.health=LU('<path d="M11 2v2M5 2v2M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>');
 const REC={exam:'건강검진',growth:'키·몸무게',dental:'구강검진',vac:'예방접종',visit:'병원·기타'};
 const TX=(k,l,ph)=>[k,l,'text',ph],NU=(k,l)=>[k,l,N];
@@ -253,24 +260,35 @@ ${ref?`<p class="leg2"><i></i>또래 ${S.child.sex==='f'?'여아':'남아'} 3~97
 ${pc>0?`<div class="pc"><p>또래 100명을 작은 순서로 세우면 <b>${pc}번째</b></p><div class="pt"><i style="left:${pc}%"></i></div><div class="ax"><span>작은 편</span><span>중간</span><span>큰 편</span></div></div>`:''}`}
 function strip(kind,label){return `<div class="stp"><span>${label}</span><div>${stages(kind).map(x=>`<button type="button" class="dot ${x.state}" data-st="${kind}:${x.i}" aria-label="${stName(x)} ${x.state==='done'?'완료':x.state==='now'?'지금 받을 때':x.state==='next'?'예정':'기록 없음'}">${x.i+1}</button>`).join('')}</div></div>`}
 const row=(a,title,sub,end)=>`<button type="button" class="rr" ${a}><span><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><em>${end}</em></button>`;
-function drawKid(){const c=S.child,box=$('kidB');if(!c?.start){$('kid').close();return}
+function drawKid(){$('kidAdd').textContent=tab==='home'?'+ 납부':'+ 기록';if(tab==='home')return drawHome();if(tab!=='child')return drawPerson();const c=S.child,box=$('kidB');
+if(!c?.start){$('kidT').textContent='아이 기록';box.innerHTML=tabs3()+`<section>${line('data-basic','아이 태어난 날을 넣어 주세요','','<u>입력</u>')}</section>`;return}
 const b=c.start,t=today(),e=S.school?.end||entry(b),p=pct(b,e),nx=pending(),ex=recs('exam'),dn=recs('dental'),vc=recs('vac'),vs=recs('visit'),gr=recs('growth');
 $('kidT').textContent=`${c.name||'우리 아이'} 기록`;
-box.innerHTML=`<section class="me">${I.child}<div><b>${fmt(t-num(b)+1)}일째</b><small>${ko(b)}생 · ${span(b)}</small></div><button type="button" data-basic>수정</button></section>
+box.innerHTML=tabs3()+`<section class="me">${I.child}<div><b>${fmt(t-num(b)+1)}일째</b><small>${ko(b)}생 · ${span(b)}</small></div><button type="button" data-basic>수정</button></section>
 <section><button type="button" class="sch" data-school><span>초등학교 입학 <small>${ko(e)}${S.school?.end?'':' 예상'}</small></span><b>${dday(num(e)-t)}</b></button><div class="bar"><i style="width:${p}%"></i></div></section>
 ${nx?`<section class="due"><div><b>${stName(nx)}</b><small>${md(nx.a)} ~ ${md(nx.z)}</small></div><strong>${nx.state==='now'?'마감 '+dday(num(nx.z)-t):'시작 '+dday(num(nx.a)-t)}</strong><button type="button" data-st="${nx.kind}:${nx.i}">받았어요</button></section>`:''}
 <section><h3>성장</h3>${growth()}</section>
 <section><h3>건강검진</h3>${strip('exam','영유아')}${strip('dental','구강')}
 ${[...ex.map(r=>({r,n:stName(stages('exam').find(x=>x.rec?.id===r.id)||{kind:'exam',i:0})})),...dn.map(r=>({r,n:`구강검진 ${r.round||''}차`}))].sort((a,b)=>a.r.date<b.r.date?1:-1).map(({r,n})=>row(`data-view="${r.id}"`,n,[r.org,r.h&&`${r.h}cm`,r.w&&`${r.w}kg`].filter(Boolean).join(' · '),md(r.date))+(sel2===r.id?detail(r):'')).join('')||'<p class="nil">검진 기록이 없어요.</p>'}</section>
 <section><h3>예방접종</h3>${vacHTML(vc)}</section>
+${passHTML('child')}
 <section><h3>병원·기타</h3>${[...vs,...gr].sort((a,b)=>a.date<b.date?1:-1).map(r=>row(`data-ed="${r.id}"`,r.kind==='growth'?'키·몸무게 잰 날':r.name,r.kind==='growth'?[r.h&&`${r.h}cm`,r.w&&`${r.w}kg`].filter(Boolean).join(' · '):[r.org,r.memo].filter(Boolean).join(' · '),md(r.date))).join('')||'<p class="nil">진료, 시력, 알레르기처럼 남기고 싶은 걸 적어 두세요.</p>'}</section>`}
 let sel2=null;
 function detail(r){const L=r.kind==='dental'?[['결과',r.memo]]:[['키',r.h&&`${r.h}cm${r.hp?` (백분위 ${r.hp})`:''}${r.hj?` · ${r.hj}`:''}`],['몸무게',r.w&&`${r.w}kg${r.wp?` (백분위 ${r.wp})`:''}${r.wj?` · ${r.wj}`:''}`],['머리둘레',r.hc&&`${r.hc}cm${r.cp?` (백분위 ${r.cp})`:''}${r.cj?` · ${r.cj}`:''}`],['진찰 양호',r.good],['시각',r.vis],['청각',r.hear],['건강교육',r.edu],['소견',r.memo],['판정 의사',r.doctor]];
 return `<dl>${L.filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}<button type="button" data-ed="${r.id}">고치기</button></dl>`}
 const newRec=(kind,vals)=>open(kind+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind,vals);
-function openKid(){if(!S.child?.start)return open('child','child');sel=null;sel2=null;vsel=null;drawKid();$('kid').showModal();$('kidB').scrollTop=0}
+function openKid(){if(!S.child?.start)return open('child','child');openTab('child')}
 $('kid').addEventListener('click',e=>{const b=e.target.closest('button,[data-pt]');if(!b)return;const a=b.dataset;
 if(b.id==='kidX')return $('kid').close();
+if(a.tab)return openTab(a.tab);
+if('pass' in a)return open('pass-'+tab,'pass');
+if('basic' in a&&tab!=='child')return tab==='home'?open('newhome','newhome'):open('person-'+tab,'person');
+if(a.pay)return open(a.pay,'pay');
+if('make' in a){b.disabled=true;return makePays()}
+if(a.paid){const d=S[a.paid];return put(a.paid,{...d,paid:d.paid?'':'1'}).catch(()=>toast('저장하지 못했어요.'))}
+if(a.chk)return newRec('chk',{who:tab,item:a.chk,date:iso(today())});
+if(b.id==='kidAdd'&&tab==='home')return open(newId('pay'),'pay',{kind:'o'});
+if(b.id==='kidAdd'&&tab!=='child')return newRec('chk',{who:tab,date:iso(today())});
 if(b.id==='kidAdd'){cur=null;cal=null;activeK=null;$('dlgT').textContent='어떤 기록을 남길까요?';$('f').innerHTML=`<div class="tiles">${Object.entries(REC).map(([k,n])=>`<button type="button" class="tile fam" data-pick="${k}"><span>${n}</span></button>`).join('')}</div><div class="row"><button type="button" id="cancel">취소</button></div>`;return $('dlg').showModal()}
 if(a.met){met=a.met;sel=null;return drawKid()}
 if(a.pt){sel=+a.pt;return drawKid()}
@@ -282,6 +300,48 @@ if('basic' in a)return open('child','child');
 if('school' in a)return open('school','school');
 if(a.st){const [k,i]=a.st.split(':'),x=stages(k)[+i];if(x.rec)return open(x.rec.id,k);return newRec(k,k==='dental'?{round:String(+i+1),date:iso(today())}:{date:iso(today())})}});
 
+// ── 사람별 화면(아이·아빠·엄마)과 새집 납부 화면 ─────────
+Object.assign(FORMS,{
+person:['기본 정보',[[['birth','생년월일',D,,1],['every','국가검진 주기','select',[['','2년마다'],['1','매년 (비사무직)']]]]]],
+pass:['여권',[[['start','발급일',D],['end','만료일',D,,1]]]],
+chk:['건강검진',[[['who','누구','select',[['dad','아빠'],['mom','엄마']]],['item','검진 종류','select',[['gen','일반검진'],['st','위암'],['br','유방암'],['cv','자궁경부암'],['co','대장암'],['dt','치과'],['etc','기타']]]],[['date','받은 날',D,,1],TX('org','병원')],[NU('h','키 (cm)'),NU('w','몸무게 (kg)'),NU('waist','허리 (cm)')],[TX('bp','혈압','120/80'),NU('glu','공복혈당')],[NU('chol','총콜레스테롤'),NU('hdl','HDL'),NU('ldl','LDL'),NU('tg','중성지방')],[TX('memo','결과 메모','예: 정상, 추적 관찰')]]],
+pay:['납부 항목',[[['kind','구분','select',[['c','계약금'],['m','중도금'],['b','잔금'],['o','옵션'],['e','기타']]],['name','이름','text','예: 중도금 1차',1]],[['amt','금액 (원)','man'],['date','납부일',D]],[['how','납부 방법','select',[['','직접 납부'],['loan','대출']]],['paid','상태','select',[['','아직 안 냄'],['1','냈어요']]]]]]});
+const PS={child:'아이',dad:'아빠',mom:'엄마'},pnm=k=>k==='child'?S.child?.name||'아이':PS[k];
+// 국가검진: [코드, 이름, 시작 나이(연도 기준), 주기, 여성만]
+const SCR=[['gen','일반검진',20,2],['st','위암',40,2],['br','유방암',40,2,1],['cv','자궁경부암',20,2,1],['co','대장암',50,1]],CHN={gen:'일반검진',st:'위암',br:'유방암',cv:'자궁경부암',co:'대장암',dt:'치과',etc:'기타'};
+const chks=w=>recs('chk').filter(r=>r.who===w);
+function scr(w){const p=S['person-'+w];if(!p?.birth)return null;const by=+p.birth.slice(0,4),y=new Date().getFullYear(),R=chks(w);
+return SCR.filter(x=>!x[4]||w==='mom').map(([k,n,age,c0])=>{const c=k==='gen'&&p.every==='1'?1:c0,hit=q=>q-by>=age&&(c===1||(q-by)%2===0),done=q=>R.some(r=>r.item===k&&+r.date.slice(0,4)===q);
+let q=y;while(!hit(q)||done(q))q++;return{k,n,year:q,now:q===y,done:done(y),far:q-by===age&&q>y&&c===1||q-y>2}}).filter(x=>!x.far)}
+let tab='child';
+const tabs3=()=>`<div class="seg who">${Object.keys(PS).map(k=>`<button type="button" data-tab="${k}" aria-pressed="${k===tab}">${esc(pnm(k))}</button>`).join('')}</div>`;
+const line=(a,t,sub,end,p)=>`<button type="button" class="sch" ${a}><span>${t}${sub?`<small>${sub}</small>`:''}</span><b>${end}</b></button>${p!=null?`<div class="bar"><i style="width:${p}%"></i></div>`:''}`;
+function passHTML(k){const d=S['pass-'+k];return `<section>${d?.end?line('data-pass','여권 만료',ko(d.end),dday(num(d.end)-today()),d.start?pct(d.start,d.end):null):line('data-pass','여권','','<u>만료일 입력</u>')}</section>`}
+function drawPerson(){const p=S['person-'+tab],t=today(),y=new Date().getFullYear(),L=scr(tab),R=chks(tab),due=L?.filter(x=>x.now)||[],F=[['키','h','cm'],['몸무게','w','kg'],['허리','waist','cm'],['혈압','bp',''],['공복혈당','glu',''],['총콜레스테롤','chol',''],['HDL','hdl',''],['LDL','ldl',''],['중성지방','tg',''],['메모','memo','']];
+$('kidT').textContent=PS[tab]+' 기록';
+$('kidB').innerHTML=tabs3()+(p?.birth?`<section class="me">${LU('<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>')}<div><b>${span(p.birth).split(' ')[0].replace('년','')}세</b><small>${ko(p.birth)}생</small></div><button type="button" data-basic>수정</button></section>`:`<section>${line('data-basic','생년월일을 넣으면 올해 받을 검진이 나와요','','<u>입력</u>')}</section>`)
++(L?`<section><h3>국가검진</h3>${due.length?`<p class="lim">${y}. 12. 31. 마감 <b>${dday(num(y+'-12-31')-t)}</b></p>`:''}${L.map(x=>`<div class="ck"><b>${x.n}</b>${x.now?`<em class="hot">올해 대상</em><button type="button" data-chk="${x.k}">받았어요</button>`:`<em>${x.done?'올해 받음 · ':''}다음 ${x.year}년</em>`}</div>`).join('')}</section>`:'')
++passHTML(tab)
++`<section><h3>검진 기록</h3>${R.map(r=>row(`data-view="${r.id}"`,CHN[r.item]||'검진',r.org,md(r.date))+(sel2===r.id?`<dl>${F.filter(f=>r[f[1]]).map(f=>`<div><dt>${f[0]}</dt><dd>${esc(r[f[1]])}${f[2]}</dd></div>`).join('')}<button type="button" data-ed="${r.id}">고치기</button></dl>`:'')).join('')||'<p class="nil">아직 기록이 없어요.</p>'}</section>`}
+// 새집 납부
+const PK={c:'계약금',m:'중도금',b:'잔금',o:'옵션',e:'기타'},amtF=m=>hid?'●●●':Math.round((+m||0)*10000).toLocaleString('ko-KR')+'원';
+const pays=()=>Object.entries(S).filter(([,d])=>d.type==='pay').map(([id,d])=>({...d,id})).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:(a.date||'9')>(b.date||'9')?1:'cmboe'.indexOf(a.kind)-'cmboe'.indexOf(b.kind)||(a.name<b.name?-1:1));
+const nextPay=()=>pays().find(x=>!x.paid&&x.date);
+function drawHome(){const h=S.newhome;if(!h){$('kid').close();return}const L=pays(),t=today(),sum=f=>L.filter(f).reduce((a,x)=>a+(+x.amt||0),0),all=sum(()=>1),paid=sum(x=>x.paid),loan=sum(x=>x.how==='loan'),pc=all?Math.floor(paid/all*1000)/10:0,nx=nextPay();
+$('kidT').textContent=h.name||'새집';
+const li=x=>`<div class="py${x.paid?' ok':''}"><button type="button" class="tk" data-paid="${x.id}" aria-pressed="${!!x.paid}" aria-label="${esc(x.name)} 냈어요"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></button><button type="button" class="rr" data-pay="${x.id}"><span><b>${esc(x.name)}${x.how==='loan'?'<i>대출</i>':''}</b><small>${x.date?ko(x.date)+(x.paid?'':' · '+dday(num(x.date)-t)):'날짜 미정'}</small></span><em>${x.amt?amtF(x.amt):'금액 미정'}</em></button></div>`;
+const grp=(n,ks)=>{const q=L.filter(x=>ks.includes(x.kind)).sort((a,b)=>ks.indexOf(a.kind)-ks.indexOf(b.kind)||a.name.localeCompare(b.name,'ko',{numeric:true}));return q.length?`<section><h3>${n}<span>${amtF(q.reduce((a,x)=>a+(+x.amt||0),0))}</span></h3>${q.map(li).join('')}</section>`:''};
+$('kidB').innerHTML=`<section>${line('data-basic','입주',ko(h.end),dday(num(h.end)-t),pct(h.start,h.end))}</section>`
++(nx?`<section class="due"><div><b>${esc(nx.name)}</b><small>${ko(nx.date)}${nx.amt?' · '+amtF(nx.amt):''}</small></div><strong${num(nx.date)-t>30?' style="color:var(--ink)"':''}>${dday(num(nx.date)-t)}</strong><button type="button" data-paid="${nx.id}">냈어요</button></section>`:'')
++(all?`<section><div class="gh"><b>${pc}<small>%</small></b><span>낸 금액</span></div><div class="bar"><i style="width:${pc}%"></i></div><dl class="tot"><div><dt>전체</dt><dd>${amtF(all)}</dd></div><div><dt>낸 금액</dt><dd>${amtF(paid)}</dd></div><div><dt>남은 금액</dt><dd>${amtF(all-paid)}</dd></div>${loan?`<div><dt>대출로 납부</dt><dd>${amtF(loan)}</dd></div>`:''}</dl></section>`:'')
++grp('분양대금',['c','m','b'])+grp('옵션·기타',['o','e'])
++(L.some(x=>'cmb'.includes(x.kind))?'':`<section><p class="nil">계약금, 중도금 6회, 잔금 칸을 한 번에 만들 수 있어요.${h.price?' 금액은 10% · 60% · 30%로 채워져요.':' 분양가를 먼저 넣으면 금액도 채워져요.'} 계약서에 맞게 고치면 돼요.</p><button type="button" class="mk" data-make>납부 칸 만들기</button></section>`)}
+async function makePays(){const h=S.newhome,P=+h.price||0,r=x=>P?Math.round(P*x*10000)/10000:null,id=Date.now().toString(36);const L=[['c','계약금',r(.1),h.start],...[1,2,3,4,5,6].map(i=>['m',`중도금 ${i}차`,r(.1),'']),['b','잔금',P?Math.round((P-r(.1)*7)*10000)/10000:null,h.end]];
+try{for(const[i,[kind,name,amt,date]]of L.entries())await put(`pay-${id}-${i}`,{type:'pay',kind,name,amt,date:date||'',how:'',paid:''});toast('만들었어요. 눌러서 날짜와 금액을 고치세요.')}catch{toast('만들지 못했어요. 다시 시도해 주세요.')}}
+const newId=k=>k+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function openTab(k){tab=k;sel=sel2=vsel=null;drawKid();if(!$('kid').open)$('kid').showModal();$('kidB').scrollTop=0}
+function carDues(d){const L=[];if(d.insEnd)L.push(['보험 만기',d.insEnd,pct(addM(d.insEnd,-12),d.insEnd),'보험']);if(d.chk)L.push(['정기검사',d.chk,null,'검사']);if(d.oil){const z=addM(d.oil,Math.round(+d.oilM)>0?Math.round(+d.oilM):12);L.push(['엔진오일',z,pct(d.oil,z),'엔진오일'])}return L.sort((a,b)=>a[1]<b[1]?-1:1)}
+
 function render(){if(dragging){dragging.stale=1;return}
 const t=today(),w=new Date(),out=[],cat=d=>DEFCAT[d.type]==='tel'?'tel':CATS.some(x=>x[0]===d.cat)?d.cat:DEFCAT[d.type],add=(d,o)=>out.push([CATS.findIndex(x=>x[0]===cat(d)),o.k,card(o)]);
 $('today').textContent=`${w.getFullYear()}년 ${w.getMonth()+1}월 ${w.getDate()}일 ${'일월화수목금토'[w.getDay()]}요일`;
@@ -291,7 +351,9 @@ add(c,{k:'child',ic:I.child,title:`${c.name||'우리 아들'} 태어난 지`,n:d
 const sc={...(S.school||{type:'school'})};if(!sc.cat)sc.cat=c.cat;const e=sc.end||entry(c.start),p=pct(c.start,e);
 add(sc,{k:'school',ic:I.school,title:'초등학교 입학',n:dday(num(e)-t),s:sc.end?'':`입학식 ${ko(e)} (예상)`,p})}
 {const x=pending();if(x){const now=x.state==='now';add({type:'child',cat:(S.child||{}).cat},{k:'health',ic:I.health,title:stName(x)+(now?' 마감':' 시작'),n:dday(num(now?x.z:x.a)-t),s:`${md(x.a)} ~ ${md(x.z)}`})}}
-const nh=S.newhome;if(nh?.end){const p=pct(nh.start,nh.end);add(nh,{k:'newhome',ic:newIc(),title:`${nh.name||'새집'} 입주`,n:dday(num(nh.end)-t),p})}
+for(const k of['dad','mom']){const L=scr(k);if(!L)continue;const y=w.getFullYear(),on=L.some(x=>x.now),q=Math.min(...L.map(x=>x.year)),z=on?`${y}-12-31`:`${q}-01-01`;add({type:'person'},{k:'chk-'+k,ic:I.health,title:`${PS[k]} 검진 ${on?'마감':'시작'}`,n:dday(num(z)-t),s:on?L.filter(x=>x.now).map(x=>x.n).join(', '):`${q}년`,p:pct(on?`${y}-01-01`:`${y}-01-01`,z)})}
+for(const k in PS){const d=S['pass-'+k];if(!d?.end)continue;const n=num(d.end)-t;add({type:'pass'},{k:'pass-'+k,ic:I.pass,title:`${pnm(k)} 여권`,n:dday(n),nc:n<=180?'up':'',s:ko(d.end),p:d.start?pct(d.start,d.end):null})}
+const nh=S.newhome;if(nh?.end){const p=pct(nh.start,nh.end),x=nextPay();add(nh,{k:'newhome',ic:newIc(),title:`${nh.name||'새집'} 입주`,n:dday(num(nh.end)-t),s:x?`${x.name} ${dday(num(x.date)-t)}`:'',p})}
 const all=Object.entries(S).map(([id,d])=>id==='home'&&d.type!=='deal'?{...d,id,type:'deal',name:d.name||'지금 집'}:{...d,id});
 all.filter(d=>d.type==='net').sort((a,b)=>(a.end||'')<(b.end||'')?-1:1).forEach(f=>add(f,{k:f.id,ic:'',title:f.name||'집 인터넷',n:dday(num(f.end)-t),p:pct(f.start,f.end)}));
 all.filter(d=>d.type==='phone').sort((a,b)=>(a.end||'')<(b.end||'')?-1:1).forEach(f=>add(f,{k:f.id,ic:'',title:f.owner||'나',n:dday(num(f.end)-t),p:pct(f.start,f.end)}));
@@ -300,11 +362,13 @@ const m1=m=>hid?'●●●':eok(m),x=!sold&&d.loanOn!==''&&d.loanStart?loanCalc(
 add(d,{k:d.id,ic:I.home,title:sold?d.name+' 매도':`${d.name}에 산 지`,n:priced?(hid?'●●●':(g>0?'+':'')+eok(g)):sold?(held>0?days(held):'매도'):held>0?days(held):'보유 중',nc:priced&&!hid?(g>0?'up':g<0?'dn':''):'',
 s:priced?`${m1(d.buy)}에 사서 ${m1(d.sell)}에 팔았어요`:x?`대출 잔액 ${money(Math.round(x.left))}`:d.buy>0?`매수가 ${money(d.buy)}`:''})});
 all.filter(d=>d.type==='item').map(d=>{let v,s,p=null,o;if(d.mode==='since'){const k=t-num(d.date);v=k<0?dday(-k):days(k+1);s=ko(d.date)+(k<0?'':' · '+span(d.date));o=9e6}else if(d.mode==='yearly'){const [k,y]=yearly(d.date);v=dday(k-t);s=`${ko(iso(k))}`+(y>0?` · ${y}주년`:'');p=y>0?pct(addM(iso(k),-12),iso(k)):null;o=k-t}else{const k=num(d.date)-t;v=dday(k);s=ko(d.date);if(d.from)p=pct(d.from,d.date);o=k<0?1e7-k:k}return{...d,v,s,p,o}}).sort((a,b)=>a.o-b.o).forEach(d=>add(d,{k:d.id,ic:SV('0 0 100 100',(ART[d.art]||ART.star)[1]),title:d.name,n:d.v,s:d.s,p:d.p}));
+all.filter(d=>d.type==='car').forEach(d=>{const L=carDues(d),x=L[0];add(d,{k:d.id,ic:I.car,title:d.name+(x?' '+x[0]:''),n:x?dday(num(x[1])-t):'<small>날짜 입력</small>',nc:x&&num(x[1])<t?'up':'',s:L.slice(1).map(q=>`${q[3]} ${dday(num(q[1])-t)}`).join(' · '),p:x?x[2]:null})});
 out.sort((a,b)=>a[0]-b[0]);const byId=new Map(out.map(o=>[o[1],o])),used=new Set(),grps=new Map();
 const put1=ids=>{for(const o of ids.map(i=>byId.get(i))){const k=CATS[o[0]][0],G=grps.get(k)||grps.set(k,[]).get(k);if(G.cur!==ids){G.cur=ids;G.push([])}G[G.length-1].push(o)}};
 for(const q of S.layout?.rows||[]){const ids=String(q).split(',').filter(i=>byId.has(i)&&!used.has(i)).slice(0,4);ids.forEach(i=>used.add(i));if(ids.length)put1(ids)}
+for(const pre of['health','chk-','pass-']){const q=[...byId.keys()].filter(i=>!used.has(i)&&i.startsWith(pre));q.forEach(i=>used.add(i));if(q.length)put1(q)}
 for(const i of byId.keys())if(!used.has(i))put1([i]);
-$('list').innerHTML=[...grps].map(([k,G])=>`<section class="grp ${k}" aria-label="${CATS.find(x=>x[0]===k)[1]}">${k==='tel'?`<h2>${I.tel}인터넷 &amp; 모바일</h2>`:''}${G.map(q=>`<div class="rw r${q.length}${k==='tel'?' ri ri-'+(new Set(q.map(o=>S[o[1]].type)).size>1?'tel':S[q[0][1]].type):''}">${q.map(o=>o[2]).join('')}</div>`).join('')}</section>`).join('');$('empty').hidden=!!out.length||!ready;
+$('list').innerHTML=[...grps].map(([k,G])=>`<section class="grp ${k}" aria-label="${CATS.find(x=>x[0]===k)[1]}">${k==='tel'?`<h2>${I.tel}인터넷 &amp; 모바일</h2>`:''}${G.map(q=>`<div class="rw r${q.length}${k==='tel'?' ri ri-'+(new Set(q.map(o=>S[o[1]].type)).size>1?'tel':S[q[0][1]].type):q.length>1&&q.every(o=>o[1].startsWith('pass-'))?' ri ri-pass':q.length>1&&q.every(o=>o[1].startsWith('chk-'))?' ri ri-chk':''}">${q.map(o=>o[2]).join('')}</div>`).join('')}</section>`).join('');$('empty').hidden=!!out.length||!ready;
 $('hide').innerHTML=EYE+(hid?'<path d="M4 4l16 16"/>':'')+'</svg>';$('hide').setAttribute('aria-pressed',hid);
 if($('kid').open)drawKid();
 }
@@ -392,14 +456,14 @@ if(type==='school'&&!d.end&&S.child?.start)d.end=entry(S.child.start);
 $('dlgT').textContent=title;
 $('f').innerHTML=rows.map(r=>{const hasD=r.some(x=>x[2]===D);return `<div class="fr" style="--n:${r.length}">${r.map(fieldHtml(type,d)).join('')}</div>`
 +(type==='phone'&&r[0][0]==='owner'?`<div class="quick">${['나','아내','장인어른','장모님'].map(o=>`<button type="button" data-o="${o}">${o}</button>`).join('')}</div>`:'')
-+(DEFCAT[type]==='tel'&&hasD?`<div class="quick">${(type==='net'?[12,24,36]:[3,6,7,12,24]).map(m=>`<button type="button" data-m="${m}" aria-pressed="false">+${m<12?m+'개월':m/12+'년'}</button>`).join('')}</div>`:'')
++((DEFCAT[type]==='tel'||type==='pass')&&hasD?`<div class="quick">${(type==='pass'?[60,120]:type==='net'?[12,24,36]:[3,6,7,12,24]).map(m=>`<button type="button" data-m="${m}" aria-pressed="false">+${m<12?m+'개월':m/12+'년'}</button>`).join('')}</div>`:'')
 +(hasD?'<div id="cal" hidden></div>':'')}).join('')
 +`<p id="err" role="alert"></p><div class="row"><button class="go" id="save">저장</button><button type="button" id="cancel">취소</button>${S[id]?'<button type="button" id="del">지우기</button>':''}</div>`;
 cal=$('cal')?makeCal($('cal'),v=>{if(activeK){setDate(activeK,v);const b=$('b-'+activeK);closeCal();b.focus({preventScroll:true})}},()=>{if(activeK){setDate(activeK,'');closeCal()}}):null;activeK=null;
 if(type==='deal')for(const k of['tax']){const el=$('f-'+k);if(el?.value)el.dataset.man=1}
 hint();syncChips();syncData();if(!$('dlg').open)$('dlg').showModal()}
 function openPicker(){cur=null;cal=null;activeK=null;$('dlgT').textContent='무엇을 추가할까요?';
-const T=[['child','아이 태어난 날',I.child,!S.child],['newhome','새로 입주할 집',newIc(40),!S.newhome],['phone','모바일',I.phone,1],['net','인터넷',I.net,1],['deal','주택',I.home,1],['item','디데이',SV('0 0 100 100',ART.star[1]),1]];
+const T=[['child','아이 태어난 날',I.child,!S.child],['newhome','새로 입주할 집',newIc(40),!S.newhome],['phone','모바일',I.phone,1],['net','인터넷',I.net,1],['deal','주택',I.home,1],['car','자동차',I.car,1],['who','건강검진·여권',I.health,1],['item','디데이',SV('0 0 100 100',ART.star[1]),1]];
 $('f').innerHTML=`<div class="tiles">${T.filter(x=>x[3]).map(([t,n,ic])=>`<button type="button" class="tile ${DEFCAT[t]}" data-pick="${t}">${ic}<span>${n}</span></button>`).join('')}</div><div class="row"><button type="button" id="cancel">취소</button></div>`;if(!$('dlg').open)$('dlg').showModal()}
 function toast(m,u){($('kid').open?$('kid'):document.body).appendChild($('toast'));$('toast').firstChild.textContent=m;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,u?8000:3500)}
 async function put(id,doc){if(db)await(doc?db.doc('board/'+id).set(doc):db.doc('board/'+id).delete());if(doc)S[id]=doc;else delete S[id];render()}
@@ -411,16 +475,16 @@ if(miss)return bad(`${miss[1]} 칸을 채워 주세요.`,miss[0]);
 if(fs.some(([k,,ty])=>(ty===N||ty==='man')&&v[k]<0))return bad('금액은 0보다 커야 해요.');
 if(v.start&&v.end&&v.end<=v.start)return bad('끝나는 날이 시작한 날보다 뒤여야 해요.','end');
 if(v.mode==='until'&&v.from&&v.from>=v.date)return bad('시작한 날이 목표일보다 앞이어야 해요.','from');
-if(REC[cur.type]&&num(v.date)>today())return bad('아직 오지 않은 날은 기록할 수 없어요.','date');
+const rec=REC[cur.type]||cur.type==='chk';if(rec&&num(v.date)>today())return bad('아직 오지 않은 날은 기록할 수 없어요.','date');
 if(['child','home','phone'].includes(cur.type)&&num(v.start)>today())return bad('시작 날짜가 아직 오지 않은 날이에요.','start');
-$('save').disabled=true;try{await put(cur.id,REC[cur.type]?{...S[cur.id],...v,type:'rec',kind:cur.type}:{...v,type:cur.type});$('dlg').close();toast(db?'저장했어요.':'화면에만 반영했어요.')}catch{bad('저장하지 못했어요. 편집 권한이나 인터넷 연결을 확인해 주세요.');$('save').disabled=false}});
+$('save').disabled=true;try{await put(cur.id,rec?{...S[cur.id],...v,type:'rec',kind:cur.type}:{...v,type:cur.type});$('dlg').close();toast(db?'저장했어요.':'화면에만 반영했어요.')}catch{bad('저장하지 못했어요. 편집 권한이나 인터넷 연결을 확인해 주세요.');$('save').disabled=false}});
 $('f').addEventListener('input',e=>{const i=e.target;if(i.id==='isp'){const etc=i.value==='etc',t=$('ispT');t.hidden=!etc;$('f-carrier').value=etc?t.value:i.value}if(i.id==='ispT')$('f-carrier').value=i.value;if('vr' in i.dataset){const a=$('f-vrates').value.split(','),j=+i.dataset.vr;while(a.length<=j)a.push('');a[j]=i.value;$('f-vrates').value=a.join(',')}if('comma' in i.dataset){const c=i.selectionStart,n=i.value.slice(0,c).replace(/\D/g,'').length,dg=i.value.replace(/\D/g,''),v=dg?(+dg).toLocaleString('ko-KR'):'';i.value=v;let pos=0,k=0;while(pos<v.length&&k<n){if(/\d/.test(v[pos]))k++;pos++}i.setSelectionRange(pos,pos)}if(i.id==='f-tax')i.dataset.man=1;
 if(i.id==='f-buy'){const b=num0(i.value)/10000,rt=b<=0?0:b<=60000?1:b<=90000?b/10000*2/3-3:3;const el=$('f-tax');if(el&&!el.dataset.man)el.value=b>0?Math.round(b*rt/100*10000).toLocaleString('ko-KR'):''}
 hint()});
 $('f').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
-if(b.dataset.m){if($('f-start').value)setDate('end',addM($('f-start').value,+b.dataset.m));else $('err').textContent='가입한 날을 먼저 넣어 주세요.'}
+if(b.dataset.m){if($('f-start').value)setDate('end',addM($('f-start').value,+b.dataset.m));else $('err').textContent=cur.type==='pass'?'발급일을 먼저 넣어 주세요.':'가입한 날을 먼저 넣어 주세요.'}
 if(b.dataset.c){$('f-cat').value=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
-if(b.dataset.pick){const t=b.dataset.pick;open(SINGLE.includes(t)?t:t+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t)}
+if(b.dataset.pick){const t=b.dataset.pick;if(t==='who'){$('dlg').close();return openTab('dad')}open(SINGLE.includes(t)?t:t+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t)}
 if('sw' in b.dataset){const i=$('f-loanOn'),on=i.value!=='1';i.value=on?'1':'';b.setAttribute('aria-checked',on);loanUI()}
 if(b.dataset.o)$('f-owner').value=b.dataset.o;
 if(b.dataset.dm){$('f-dmode').value=b.dataset.dm;syncData()}
@@ -430,7 +494,7 @@ if(b.id==='del'){const id=cur.id,old=S[id];try{await put(id,null);undoDoc=[id,ol
 $('undo').onclick=async()=>{try{if(undoDoc)await put(...undoDoc);undoDoc=null;$('toast').hidden=true}catch{toast('되돌리지 못했어요.')}};
 $('add').onclick=()=>{if(!ready)return toast('기록을 불러오는 중이에요. 잠시만 기다려 주세요.');openPicker()};
 $('hide').onclick=()=>{hid=!hid;try{localStorage.hideMoney=hid?'1':'0'}catch{}render()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-edit],[data-new]');if(!b||b.closest('dialog')||skipClick||dragging)return;if(!ready)return toast('기록을 불러오는 중이에요. 잠시만 기다려 주세요.');const k=b.dataset.edit;if(k==='child'||k==='school'||k==='health')return openKid();if(b.dataset.new)open(b.dataset.new+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b.dataset.new);else{const id=b.dataset.edit,d=S[id];if(id==='home'&&d?.type!=='deal')open(id,'deal',{...d,name:d.name||'지금 집'});else open(id,d?.type||id)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-edit],[data-new]');if(!b||b.closest('dialog')||skipClick||dragging)return;if(!ready)return toast('기록을 불러오는 중이에요. 잠시만 기다려 주세요.');const k=b.dataset.edit;if(k==='child'||k==='school'||k==='health')return openKid();if(k==='newhome'&&S.newhome)return openTab('home');if(/^(chk|pass)-/.test(k))return openTab(k.split('-')[1]);if(b.dataset.new)open(b.dataset.new+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b.dataset.new);else{const id=b.dataset.edit,d=S[id];if(id==='home'&&d?.type!=='deal')open(id,'deal',{...d,name:d.name||'지금 집'});else open(id,d?.type||id)}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 
 // 길게 눌러 순서 바꾸기 (다른 묶음 위에 놓으면 묶음째로 이동)

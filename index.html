@@ -116,14 +116,7 @@ dialog button.sw{width:40px;height:22px;min-height:22px;padding:0 2px;border:0;b
 <dialog id="dlg" aria-labelledby="dlgT"><h2 id="dlgT"></h2><form id="f" novalidate></form></dialog>
 <div id="toast" role="status" hidden><span></span><button id="undo">되돌리기</button></div>
 
-<script>
-// claude.ai 밖(GitHub Pages 등)에서는 이 기기의 브라우저에 저장한다
-if(!window.claude?.use){const K='homeBoard';let data={},cb=null;try{data=JSON.parse(localStorage[K]||'{}')}catch{}
-const emit=()=>cb?.({docs:Object.entries(data).map(([id,d])=>({id,data:()=>d}))});
-const save=next=>{localStorage[K]=JSON.stringify(next);data=next;emit()};
-const db={collection:()=>({onSnapshot:f=>{cb=f;emit()}}),doc:p=>{const id=p.split('/')[1];return{set:async d=>save({...data,[id]:d}),delete:async()=>{const n={...data};delete n[id];save(n)}}}};
-window.claude={use:async()=>db}}
-</script>
+<script>window.claude={use:()=>new Promise(r=>window.__dbReady=r)}</script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -545,4 +538,76 @@ const slow=setTimeout(()=>warn('기록을 불러오지 못하고 있어요. 새�
 db.collection('board').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)return;clearTimeout(slow);warn('');S=Object.fromEntries(q.docs.map(d=>[d.id,{...d.data()}]));ready=true;render();back()},()=>{clearTimeout(slow);warn('기록을 불러오지 못했어요. 새로 고침해 주세요.')});
 })();
 }
+</script><style>#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center}
+#gate[hidden],#acct[hidden]{display:none}#gateBody{display:grid;gap:10px;justify-items:stretch;width:min(300px,80vw)}#gateBody p{margin:0 0 4px}
+#gate button,#gate input,#acct button{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit}
+#gate button.go{background:var(--ink);color:var(--bg);border:0}#gate h1{font-size:22px;margin:0}
+#acct{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:28px 0 24px;font-size:13px;opacity:.75}#acct button{padding:6px 10px}</style>
+<div id="gate"><h1>family-board</h1><div id="gateBody"><p>불러오는 중…</p></div><p id="gateMsg" role="alert"></p></div>
+<footer id="acct" hidden><span id="famTitle"></span><button type="button" id="imp">기록 가져오기</button><button type="button" id="logout">로그아웃</button><input type="file" id="impFile" accept=".json,application/json" hidden></footer>
+<script type="module">
+// 구글 로그인 · 가족 · Firestore 저장 (GitHub Pages 버전 전용)
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import {getFirestore,doc,collection,getDoc,getDocs,writeBatch,onSnapshot} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+
+const app=initializeApp({apiKey:"AIzaSyD5BeLp60_rLkbvDuNyaiF7Wwm88UcdTdY",authDomain:"family-board-5fbb5.firebaseapp.com",projectId:"family-board-5fbb5",storageBucket:"family-board-5fbb5.firebasestorage.app",messagingSenderId:"892474295027",appId:"1:892474295027:web:8da5d0aabb87d7e5f32d86"});
+const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+
+// 가족 모두가 보는 기록: 아이, 입학, 디데이, 아이의 검진·성장·접종. 나머지는 부부만.
+const isShared=(id,d)=>id==='child'||id==='school'||d.type==='item'||(d.type==='rec'&&['exam','growth','dental','vac','visit'].includes(d.kind));
+
+function adapter(fid,couple){
+const ref=(box,id)=>doc(db,'families',fid,box,id);
+const move=(b,id,d)=>{const s=isShared(id,d);b.set(ref(s?'shared':'private',id),d);b.delete(ref(s?'private':'shared',id))};
+return{
+ doc:path=>{const id=path.split('/')[1];return{
+  set:d=>{const b=writeBatch(db);move(b,id,d);return b.commit()},
+  delete:()=>{const b=writeBatch(db);b.delete(ref('shared',id));b.delete(ref('private',id));return b.commit()}}},
+ collection:()=>({onSnapshot:(next,fail)=>{const boxes=couple?['shared','private']:['shared'],got={};
+  boxes.forEach(box=>onSnapshot(collection(db,'families',fid,box),q=>{got[box]=q;if(boxes.every(x=>got[x]))next({docs:boxes.flatMap(x=>got[x].docs),metadata:{fromCache:boxes.some(x=>got[x].metadata.fromCache)}})},fail))}}),
+ async importAll(docs){const list=Object.entries(docs);for(let i=0;i<list.length;i+=200){const b=writeBatch(db);for(const[id,d]of list.slice(i,i+200))move(b,id,d);await b.commit()}return list.length},
+ async count(){let n=0;for(const x of couple?['shared','private']:['shared'])n+=(await getDocs(collection(db,'families',fid,x))).size;return n}};
+}
+
+// 가져오기 파일 검사: 하나라도 이상하면 아무것도 쓰지 않음
+function parseImport(text){const j=JSON.parse(text),docs=j&&j.docs;
+if(!docs||typeof docs!=='object'||Array.isArray(docs))throw 0;
+const e=Object.entries(docs);if(!e.length||e.length>2000||!e.every(([id,d])=>/^[\w-]{1,80}$/.test(id)&&d&&typeof d==='object'&&!Array.isArray(d)&&typeof d.type==='string'))throw 0;
+return docs}
+
+const gate=$('gate'),msg=t=>{$('gateMsg').textContent=t||''};
+const show=(html)=>{gate.hidden=false;$('gateBody').innerHTML=html;msg('')};
+const ua=navigator.userAgent,inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
+
+function loginScreen(){
+ if(inApp){show('<p>앱 안의 브라우저에서는 구글 로그인이 막혀요. Chrome이나 Safari에서 열어 주세요.</p><button class="go" id="ext">다른 브라우저로 열기</button>');
+  $('ext').onclick=()=>{if(/KAKAOTALK/i.test(ua))location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);else navigator.clipboard?.writeText(location.href).then(()=>msg('주소를 복사했어요. 브라우저에 붙여 넣어 주세요.'),()=>msg(location.href))};return}
+ show('<p>가족의 디데이와 기록을 함께 보는 곳이에요.</p><button class="go" id="login">Google로 시작하기</button>');
+ $('login').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>{if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/popup-blocked'?'팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.':'로그인하지 못했어요. ('+e.code+')')});
+}
+function createScreen(u){
+ show('<p>우리 가족을 만들어 주세요.</p><input id="famName" maxlength="20" placeholder="예: 햇살네"><button class="go" id="mk">가족 만들기</button><button id="out">다른 계정으로</button>');
+ $('out').onclick=()=>signOut(auth);
+ $('mk').onclick=async()=>{const name=$('famName').value.trim();if(!name)return msg('가족 이름을 넣어 주세요.');$('mk').disabled=true;
+  try{const b=writeBatch(db);b.set(doc(db,'families',u.uid),{ownerUid:u.uid,name});b.set(doc(db,'families',u.uid,'members',u.uid),{role:'couple',name:u.displayName||''});b.set(doc(db,'users',u.uid),{familyId:u.uid});await b.commit();await start(u)}
+  catch(e){msg('만들지 못했어요. ('+(e.code||e)+')');$('mk').disabled=false}};
+}
+async function start(u){
+ const fid=(await getDoc(doc(db,'users',u.uid))).data()?.familyId;
+ if(!fid)return createScreen(u);
+ const [fam,me]=await Promise.all([getDoc(doc(db,'families',fid)),getDoc(doc(db,'families',fid,'members',u.uid))]);
+ const store=adapter(fid,me.data()?.role==='couple');
+ gate.hidden=true;$('acct').hidden=false;$('famTitle').textContent=fam.data()?.name||'';
+ window.__dbReady(store);
+ $('imp').onclick=()=>$('impFile').click();
+ $('impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  let docs;try{docs=parseImport(await f.text())}catch{return alert('family-board 기록 파일이 아니에요. 아무것도 바꾸지 않았어요.')}
+  try{if(await store.count()&&!confirm(`기록 ${Object.keys(docs).length}건을 가져올까요? 같은 항목은 파일 내용으로 바뀌어요.`))return;
+   alert(`${await store.importAll(docs)}건을 가져왔어요.`)}catch(x){alert('가져오지 못했어요. ('+(x.code||x)+')')}};
+}
+$('logout').onclick=async()=>{await signOut(auth);location.reload()};
+let started=false;
+onAuthStateChanged(auth,u=>{if(!u){if(started)return location.reload();return loginScreen()}started=true;
+ start(u).catch(e=>{show('<p>불러오지 못했어요.</p><button class="go" id="re">다시 시도</button>');msg(e.code==='permission-denied'?'권한이 없어요. 보안 규칙이 적용됐는지 확인해 주세요.':String(e.code||e));$('re').onclick=()=>location.reload()})});
 </script></body></html>

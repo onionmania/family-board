@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>우리 집 현황판</title>
-<meta name="claude:search" content="가족의 디데이와 집 기록을 한 화면에 촘촘히 모아 보는 우리 집 현황판. 아이가 태어난 지 며칠째인지, 초등학교 입학과 새집 입주까지 남은 날과 백분율, 알뜰폰 갈아탈 날, 집 사고판 금액을 작은 카드로 보여 준다. 작은 그림들이 움직이는 모바일용 디데이 보드. Family dashboard, compact D-day board.">
+<title>우리집 한눈에</title>
+<meta name="claude:search" content="가족의 디데이와 집 기록을 한 화면에 촘촘히 모아 보는 우리집 한눈에. 아이가 태어난 지 며칠째인지, 초등학교 입학과 새집 입주까지 남은 날과 백분율, 알뜰폰 갈아탈 날, 집 사고판 금액을 작은 카드로 보여 준다. 작은 그림들이 움직이는 모바일용 디데이 보드. Family dashboard, compact D-day board.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#EDF1F5,#11171D);--ink:light-dark(#1B2733,#E9EFF5);--sub:light-dark(#586775,#9DACBA);--hot:light-dark(#C8323C,#FF8A8A);--line:light-dark(#E1E7ED,#313D49);--card:light-dark(#fff,#1C252E);--track:light-dark(#E3E9EF,#34414E);--fill:light-dark(#2B5FD9,#7FA6FF)}
@@ -108,7 +108,7 @@ dialog button.sw{width:40px;height:22px;min-height:22px;padding:0 2px;border:0;b
 </style>
 <div id="note" role="status" hidden></div>
 <div class="wrap">
-<header><div><h1>우리 집 현황판</h1><p id="today"></p></div><div class="row"><button id="hide" aria-pressed="false" aria-label="금액 가리기"></button><button id="add" aria-label="항목 추가"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></header>
+<header><div><h1>우리집 한눈에</h1><p id="today"></p></div><div class="row"><button id="hide" aria-pressed="false" aria-label="금액 가리기"></button><button id="add" aria-label="항목 추가"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></header>
 <div id="list"></div><div id="ind"></div>
 <p id="empty" hidden>오른쪽 위 +를 눌러 첫 항목을 추가해 보세요.</p>
 </div>
@@ -578,7 +578,7 @@ db.collection('board').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)r
 .u401-b.is-busy .u401-lb .s1,.u401-b.is-ok .u401-lb .s2{opacity:1;transform:none;filter:none}
 .u401-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
-<div id="gate"><h1>family-board</h1><div id="gateBody"><p>불러오는 중…</p></div><p id="gateMsg" role="alert"></p></div>
+<div id="gate"><h1>우리집 한눈에</h1><div id="gateBody"><p>불러오는 중…</p></div><p id="gateMsg" role="alert"></p></div>
 <footer id="acct" hidden><span id="famTitle"></span><button type="button" id="imp">기록 가져오기</button><button type="button" id="logout">로그아웃</button><input type="file" id="impFile" accept=".json,application/json" hidden></footer>
 <script type="module">
 // 구글 로그인 · 가족 · Firestore 저장 (GitHub Pages 버전 전용)
@@ -642,7 +642,7 @@ const ua=navigator.userAgent,inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|L
 function loginScreen(){
  if(inApp){show('<p>앱 안의 브라우저에서는 구글 로그인이 막혀요. Chrome이나 Safari에서 열어 주세요.</p><button class="go" id="ext">다른 브라우저로 열기</button>');
   $('ext').onclick=()=>{if(/KAKAOTALK/i.test(ua))location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);else navigator.clipboard?.writeText(location.href).then(()=>msg('주소를 복사했어요. 브라우저에 붙여 넣어 주세요.'),()=>msg(location.href))};return}
- show('<p>가족의 디데이와 기록을 함께 보는 곳이에요.</p>'+GOOGLE_BTN);googleButton();
+ show(GOOGLE_BTN);googleButton();
 }
 function createScreen(u){
  show('<p>우리 가족을 만들어 주세요.</p><input id="famName" maxlength="20" placeholder="예: 햇살네"><button class="go" id="mk">가족 만들기</button><button id="out">다른 계정으로</button>');

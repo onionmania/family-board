@@ -356,9 +356,9 @@ const all=Object.entries(S).map(([id,d])=>id==='home'&&d.type!=='deal'?{...d,id,
 all.filter(d=>d.type==='net').sort((a,b)=>(a.end||'')<(b.end||'')?-1:1).forEach(f=>add(f,{k:f.id,ic:'',title:f.name||'집 인터넷',n:dday(num(f.end)-t),p:pct(f.start,f.end)}));
 all.filter(d=>d.type==='phone').sort((a,b)=>(a.end||'')<(b.end||'')?-1:1).forEach(f=>add(f,{k:f.id,ic:'',title:f.owner||'나',n:dday(num(f.end)-t),p:pct(f.start,f.end)}));
 all.filter(d=>d.type==='deal').sort((a,b)=>(a.start||'')<(b.start||'')?1:-1).forEach(d=>{const sold=!!d.end,priced=sold&&d.sell>0&&d.buy>0,g=(d.sell||0)-(d.buy||0)-(d.tax||0)-(d.interior||0)-(d.fee||0)-(d.sfee||0)-(d.cost||0),held=d.start?(d.end?num(d.end):t)-num(d.start)+1:0;
-const x=!sold&&d.loanOn!==''&&d.loanStart?loanCalc(d,iso(t)):null;
+
 add(d,{k:d.id,ic:I.home,title:d.name,n:priced?(hid?'●●●':(g>0?'+':'')+gain(g)):sold?(held>0?days(held):'매도'):held>0?days(held):'보유 중',nc:priced&&!hid?(g>0?'up':g<0?'dn':''):'',
-s:[d.start?`${d.start.slice(0,4)}~${sold?d.end.slice(0,4):''}`:'',x?`대출 잔액 ${money(Math.round(x.left))}`:!sold&&d.buy>0?`매수가 ${money(d.buy)}`:''].filter(Boolean).join(' · ')})});
+s:d.start?`${d.start.slice(0,4)}~${sold?d.end.slice(0,4):'현재'}`:''})});
 all.filter(d=>d.type==='item').map(d=>{let v,s,p=null,o;if(d.mode==='since'){const k=t-num(d.date);v=k<0?dday(-k):days(k+1);s=ko(d.date)+(k<0?'':' · '+span(d.date));o=9e6}else if(d.mode==='yearly'){const [k,y]=yearly(d.date);v=dday(k-t);s=`${ko(iso(k))}`+(y>0?` · ${y}주년`:'');p=y>0?pct(addM(iso(k),-12),iso(k)):null;o=k-t}else{const k=num(d.date)-t;v=dday(k);s=ko(d.date);if(d.from)p=pct(d.from,d.date);o=k<0?1e7-k:k}return{...d,v,s,p,o}}).sort((a,b)=>a.o-b.o).forEach(d=>add(d,{k:d.id,ic:SV('0 0 100 100',(ART[d.art]||ART.star)[1]),title:d.name,n:d.v,s:d.s,p:d.p}));
 all.filter(d=>d.type==='car').forEach(d=>{const L=carDues(d),x=L[0];add(d,{k:d.id,ic:I.car,title:d.name+(x?' '+x[0]:''),n:x?dday(num(x[1])-t):'<small>날짜 입력</small>',nc:x&&num(x[1])<t?'up':'',s:L.slice(1).map(q=>`${q[3]} ${dday(num(q[1])-t)}`).join(' · '),p:x?x[2]:null})});
 out.sort((a,b)=>a[0]-b[0]);const byId=new Map(out.map(o=>[o[1],o])),used=new Set(),grps=new Map();

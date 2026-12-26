@@ -3,32 +3,70 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
 
+    // 사용 중인 가족 수: 누구나 보기. 가족 하나당 한 번만 1씩 올라간다
+    match /stats/app {
+      function mine() { return /databases/$(database)/documents/families/$(request.auth.uid); }
+      function justCounted() {
+        return (!exists(mine()) || get(mine()).data.get('counted', false) == false)
+          && getAfter(mine()).data.counted == true;
+      }
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n == 1 && justCounted();
+      allow update: if signedIn() && request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n == resource.data.n + 1 && justCounted();
+    }
+
     match /users/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
 
-    // 가족 ID = 만든 사람의 UID
+    // 가족 ID = 만든 사람의 UID. 기록·암호·복구 코드는 모두 잠긴 값으로만 저장된다
     match /families/{fid} {
       function isOwner() { return signedIn() && request.auth.uid == fid; }
       function isMember() { return signedIn() && exists(/databases/$(database)/documents/families/$(fid)/members/$(request.auth.uid)); }
-      function isCouple() { return isMember() && get(/databases/$(database)/documents/families/$(fid)/members/$(request.auth.uid)).data.role == 'couple'; }
 
-      allow read: if isOwner() || isMember();
-      allow create, update: if isOwner() && request.resource.data.ownerUid == fid;
+      allow get: if isOwner() || isMember();
+      allow create: if isOwner() && request.resource.data.ownerUid == fid;
+      allow update: if (isOwner() && request.resource.data.ownerUid == fid
+          && (resource.data.get('counted', false) == false || request.resource.data.counted == true))
+        || (isMember() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pin', 'rec']));
 
       match /members/{uid} {
-        allow read: if isOwner() || isMember();
-        allow write: if isOwner() && request.resource.data.role in ['couple', 'family'];
+        function inv() { return /databases/$(database)/documents/families/$(fid)/invites/$(request.resource.data.invite); }
+        allow get: if signedIn() && (request.auth.uid == uid || isMember());
+        allow list: if isMember();
+        allow create, update: if isOwner() && uid == fid;
+        // 초대받은 사람: 아직 안 쓴 초대를 같은 요청에서 써야 들어올 수 있다
+        allow create: if signedIn() && request.auth.uid == uid
+          && get(inv()).data.kind == 'join' && get(inv()).data.usedBy == null
+          && getAfter(inv()).data.usedBy == uid;
+        allow delete: if signedIn() && uid != fid && (isOwner() || request.auth.uid == uid);
       }
-      // 아이 기록·입학·디데이: 가족 모두 보기, 부부만 고치기
-      match /shared/{id} {
+
+      match /invites/{iid} {
+        allow get: if signedIn();
+        allow create: if request.resource.data.keys().hasOnly(['kind', 'uid', 'exp', 'usedBy', 'wrap'])
+          && request.resource.data.usedBy == null
+          && request.resource.data.exp <= request.time.toMillis() + 691200000
+          && ((isOwner() && request.resource.data.kind == 'join')
+            || (isMember() && request.resource.data.kind == 'device' && request.resource.data.uid == request.auth.uid));
+        allow update: if signedIn() && resource.data.usedBy == null
+          && resource.data.exp > request.time.toMillis()
+          && request.resource.data.usedBy == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedBy'])
+          && (resource.data.kind == 'join' || resource.data.uid == request.auth.uid);
+      }
+
+      match /records/{id} {
         allow read: if isMember();
-        allow write: if isCouple();
+        allow delete: if isMember();
+        allow create, update: if isMember() && request.resource.data.keys().hasOnly(['iv', 'ct']);
       }
-      // 집·돈·어른 건강·여권: 부부만
-      match /private/{id} {
-        allow read, write: if isCouple();
-      }
+
+      // 암호화 전에 저장한 기록: 옮길 때 읽고 지우기만
+      match /shared/{id} { allow read, delete: if isOwner(); }
+      match /private/{id} { allow read, delete: if isOwner(); }
     }
   }
 }

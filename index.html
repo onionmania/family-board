@@ -269,29 +269,29 @@ ${passHTML('child')}
 let sel2=null;
 function detail(r){const L=r.kind==='dental'?[['결과',r.memo]]:[['키',r.h&&`${r.h}cm${r.hp?` (백분위 ${r.hp})`:''}${r.hj?` · ${r.hj}`:''}`],['몸무게',r.w&&`${r.w}kg${r.wp?` (백분위 ${r.wp})`:''}${r.wj?` · ${r.wj}`:''}`],['머리둘레',r.hc&&`${r.hc}cm${r.cp?` (백분위 ${r.cp})`:''}${r.cj?` · ${r.cj}`:''}`],['진찰 양호',r.good],['시각',r.vis],['청각',r.hear],['건강교육',r.edu],['소견',r.memo],['판정 의사',r.doctor]];
 return `<dl>${L.filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}<button type="button" data-ed="${r.id}">고치기</button></dl>`}
-const newRec=(kind,vals)=>open(kind+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind,vals);
-function openKid(){if(!S.child?.start)return open('child','child');openTab('child')}
+const newRec=(kind,vals)=>openForm(kind+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind,vals);
+function openKid(){if(!S.child?.start)return openForm('child','child');openTab('child')}
 $('kid').addEventListener('click',e=>{const b=e.target.closest('button,[data-pt]');if(!b)return;const a=b.dataset;
 if(b.id==='kidX')return $('kid').close();
 if(a.tab)return openTab(a.tab);
-if('pass' in a)return open('pass-'+tab,'pass');
-if('basic' in a&&tab!=='child')return tab==='home'?open('newhome','newhome'):open('person-'+tab,'person');
-if(a.pay)return open(a.pay,'pay');
+if('pass' in a)return openForm('pass-'+tab,'pass');
+if('basic' in a&&tab!=='child')return tab==='home'?openForm('newhome','newhome'):openForm('person-'+tab,'person');
+if(a.pay)return openForm(a.pay,'pay');
 if('make' in a){b.disabled=true;return makePays()}
 if(a.paid){const d=S[a.paid];return put(a.paid,{...d,paid:d.paid?'':'1'}).catch(()=>toast('저장하지 못했어요.'))}
 if(a.chk)return newRec('chk',{who:tab,item:a.chk,date:iso(today())});
-if(b.id==='kidAdd'&&tab==='home')return open(newId('pay'),'pay',{kind:'o'});
+if(b.id==='kidAdd'&&tab==='home')return openForm(newId('pay'),'pay',{kind:'o'});
 if(b.id==='kidAdd'&&tab!=='child')return newRec('chk',{who:tab,date:iso(today())});
 if(b.id==='kidAdd'){cur=null;cal=null;activeK=null;$('dlgT').textContent='어떤 기록을 남길까요?';$('f').innerHTML=`<div class="tiles">${Object.entries(REC).map(([k,n])=>`<button type="button" class="tile fam" data-pick="${k}"><span>${n}</span></button>`).join('')}</div><div class="row"><button type="button" id="cancel">취소</button></div>`;return $('dlg').showModal()}
 if(a.met){met=a.met;sel=null;return drawKid()}
 if(a.pt){sel=+a.pt;return drawKid()}
 if(a.view){sel2=sel2===a.view?null:a.view;return drawKid()}
-if(a.ed)return open(a.ed,S[a.ed].kind);
+if(a.ed)return openForm(a.ed,S[a.ed].kind);
 if(a.vd){vsel=vsel===a.vd?null:a.vd;return drawKid()}
 if(a.vac)return newRec('vac',{name:a.vac,no:a.no});
-if('basic' in a)return open('child','child');
-if('school' in a)return open('school','school');
-if(a.st){const [k,i]=a.st.split(':'),x=stages(k)[+i];if(x.rec)return open(x.rec.id,k);return newRec(k,k==='dental'?{round:String(+i+1),date:iso(today())}:{date:iso(today())})}});
+if('basic' in a)return openForm('child','child');
+if('school' in a)return openForm('school','school');
+if(a.st){const [k,i]=a.st.split(':'),x=stages(k)[+i];if(x.rec)return openForm(x.rec.id,k);return newRec(k,k==='dental'?{round:String(+i+1),date:iso(today())}:{date:iso(today())})}});
 
 // ── 사람별 화면(아이·아빠·엄마)과 새집 납부 화면 ─────────
 Object.assign(FORMS,{
@@ -444,7 +444,7 @@ const sold=$('f-end').value;d.end=sold;const x=loanCalc(d,sold||iso(today()));q.
 const f=v=>Math.round(v*10000).toLocaleString('ko-KR')+'원';
 q.innerHTML=''+(d.loanStart?`<p class="big">${sold?'매도일 잔액':'남은 잔액'} <b>${f(x.left)}</b></p><p>납입 ${x.k} / ${x.n}회 · 갚은 비율 ${x.done}% · 낸 이자 약 ${f(x.int)}</p><p>만기까지 총 이자 약 ${f(x.total)}</p>${loanChart(x,d)}`:'<p>대출 실행일을 넣으면 남은 잔액과 그래프가 나와요.</p>')}
 function hint(){loanUI();}
-function open(id,type,vals){cur={id,type};const [title,rows]=FORMS[type],d=vals||S[id]||{};
+function openForm(id,type,vals){cur={id,type};const [title,rows]=FORMS[type],d=vals||S[id]||{};
 if(type==='school'&&!d.end&&S.child?.start)d.end=entry(S.child.start);
 $('dlgT').textContent=title;
 $('f').innerHTML=rows.map(r=>{const hasD=r.some(x=>x[2]===D);return `<div class="fr" style="--n:${r.length}">${r.map(fieldHtml(type,d)).join('')}</div>`
@@ -477,7 +477,7 @@ hint()});
 $('f').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.m){if($('f-start').value)setDate('end',addM($('f-start').value,+b.dataset.m));else $('err').textContent=cur.type==='pass'?'발급일을 먼저 넣어 주세요.':'가입한 날을 먼저 넣어 주세요.'}
 if(b.dataset.c){$('f-cat').value=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
-if(b.dataset.pick){const t=b.dataset.pick;if(t==='who'){$('dlg').close();return openTab('dad')}open(SINGLE.includes(t)?t:t+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t)}
+if(b.dataset.pick){const t=b.dataset.pick;if(t==='who'){$('dlg').close();return openTab('dad')}openForm(SINGLE.includes(t)?t:t+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t)}
 if('sw' in b.dataset){const i=$('f-loanOn'),on=i.value!=='1';i.value=on?'1':'';b.setAttribute('aria-checked',on);loanUI()}
 if(b.dataset.o)$('f-owner').value=b.dataset.o;
 if(b.dataset.dm){$('f-dmode').value=b.dataset.dm;syncData()}
@@ -487,7 +487,7 @@ if(b.id==='del'){const id=cur.id,old=S[id];try{await put(id,null);undoDoc=[id,ol
 $('undo').onclick=async()=>{try{if(undoDoc)await put(...undoDoc);undoDoc=null;$('toast').hidden=true}catch{toast('되돌리지 못했어요.')}};
 $('add').onclick=()=>{if(!ready)return toast('기록을 불러오는 중이에요. 잠시만 기다려 주세요.');openPicker()};
 $('hide').onclick=()=>{hid=!hid;try{localStorage.hideMoney=hid?'1':'0'}catch{}render()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-edit],[data-new]');if(!b||b.closest('dialog')||skipClick||dragging)return;if(!ready)return toast('기록을 불러오는 중이에요. 잠시만 기다려 주세요.');const k=b.dataset.edit;if(k==='child'||k==='school'||k==='health')return openKid();if(k==='newhome'&&S.newhome)return openTab('home');if(/^(chk|pass)-/.test(k))return openTab(k.split('-')[1]);if(b.dataset.new)open(b.dataset.new+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b.dataset.new);else{const id=b.dataset.edit,d=S[id];if(id==='home'&&d?.type!=='deal')open(id,'deal',{...d,name:d.name||'지금 집'});else open(id,d?.type||id)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-edit],[data-new]');if(!b||b.closest('dialog')||skipClick||dragging)return;if(!ready)return toast('기록을 불러오는 중이에요. 잠시만 기다려 주세요.');const k=b.dataset.edit;if(k==='child'||k==='school'||k==='health')return openKid();if(k==='newhome'&&S.newhome)return openTab('home');if(/^(chk|pass)-/.test(k))return openTab(k.split('-')[1]);if(b.dataset.new)openForm(b.dataset.new+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b.dataset.new);else{const id=b.dataset.edit,d=S[id];if(id==='home'&&d?.type!=='deal')openForm(id,'deal',{...d,name:d.name||'지금 집'});else openForm(id,d?.type||id)}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 
 // 길게 눌러 순서 바꾸기 (다른 묶음 위에 놓으면 묶음째로 이동)
@@ -530,7 +530,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg&&down&&out(e))dlg.close();dow
 const warn=m=>{$('note').textContent=m;$('note').hidden=!m};
 render();let day=today();setInterval(()=>{if(day!==today()){day=today();render()}},30000);
 const hot=window.claude?.hot;hot?.snapshot?.(()=>$('dlg').open&&cur?{cur,v:vals()}:{});
-let draft=null;const back=()=>{if(draft?.cur&&ready){open(draft.cur.id,draft.cur.type,draft.v);draft=null}};hot?.ready?.(d=>{draft=d;back()});
+let draft=null;const back=()=>{if(draft?.cur&&ready){openForm(draft.cur.id,draft.cur.type,draft.v);draft=null}};hot?.ready?.(d=>{draft=d;back()});
 (async()=>{
 try{db=window.claude?.use?await claude.use('db'):null}catch{}
 if(!db){ready=true;warn('저장소에 연결되지 않아 지금 넣는 내용은 저장되지 않아요.');render();return}
@@ -582,9 +582,9 @@ db.collection('board').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)r
 <footer id="acct" hidden><span id="famTitle"></span><button type="button" id="imp">기록 가져오기</button><button type="button" id="logout">로그아웃</button><input type="file" id="impFile" accept=".json,application/json" hidden></footer>
 <script type="module">
 // 구글 로그인 · 가족 · Firestore 저장 (GitHub Pages 버전 전용)
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
-import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
-import {getFirestore,doc,collection,getDoc,getDocs,writeBatch,onSnapshot} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import {getFirestore,doc,collection,getDoc,getDocs,writeBatch,onSnapshot} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
 
 const app=initializeApp({apiKey:"AIzaSyD5BeLp60_rLkbvDuNyaiF7Wwm88UcdTdY",authDomain:"family-board-5fbb5.firebaseapp.com",projectId:"family-board-5fbb5",storageBucket:"family-board-5fbb5.firebasestorage.app",messagingSenderId:"892474295027",appId:"1:892474295027:web:8da5d0aabb87d7e5f32d86"});
 const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
@@ -634,7 +634,7 @@ function googleButton(){
  b.onclick=()=>{if(b.classList.contains('is-busy')||b.classList.contains('is-ok'))return;
   msg('');lb.style.width=sp[0].offsetWidth+'px';void lb.offsetWidth;state('is-busy',1,'Google에 연결하는 중이에요');
   signing=signInWithPopup(auth,new GoogleAuthProvider()).then(()=>{state('is-ok',2,'Google 계정으로 로그인했어요');return wait(900)},e=>{state('',0,'');
-   if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/popup-blocked'?'팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.':'로그인하지 못했어요. ('+(e.code||[e.name,e.message,(String(e.stack||'').match(/[\w.-]+\.js:\d+:\d+/g)||[]).slice(0,5).join(' < '),'SDK 12.19.0'].filter(Boolean).join(' / ')||String(e))+')')})};
+   if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/popup-blocked'?'팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.':'로그인하지 못했어요. ('+(e.code||[e.name,e.message,(String(e.stack||'').match(/[\w.-]+\.js:\d+:\d+/g)||[]).slice(0,5).join(' < ')].filter(Boolean).join(' / ')||String(e))+')')})};
 }
 
 const ua=navigator.userAgent,inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);

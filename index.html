@@ -108,7 +108,7 @@ dialog button.sw{width:40px;height:22px;min-height:22px;padding:0 2px;border:0;b
 </style>
 <div id="note" role="status" hidden></div>
 <div class="wrap">
-<header><div><h1>우리집 한눈에</h1><p id="today"></p></div><div class="row"><button id="hide" aria-pressed="false" aria-label="금액 가리기"></button><button id="add" aria-label="항목 추가"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></header>
+<header><div><h1><svg class="hic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>우리집 한눈에</h1><p id="today"></p></div><div class="row"><button id="hide" aria-pressed="false" aria-label="금액 가리기"></button><button id="add" aria-label="항목 추가"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></header>
 <div id="list"></div><div id="ind"></div>
 <p id="empty" hidden>오른쪽 위 +를 눌러 첫 항목을 추가해 보세요.</p>
 </div>
@@ -541,7 +541,7 @@ db.collection('board').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)r
 </script><style>#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center}
 #gate[hidden],#acct[hidden]{display:none}#gateBody{display:grid;gap:10px;justify-items:stretch;width:min(300px,80vw)}#gateBody p{margin:0 0 4px}
 #gate button:not(.u401-b),#gate input,#acct button{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit}
-#gate button.go{background:var(--ink);color:var(--bg);border:0}#gate h1{font-size:22px;margin:0}
+#gate button.go{background:var(--ink);color:var(--bg);border:0}#gate h1{font-size:22px;margin:0}h1 .hic{display:inline-block;width:1em;height:1em;fill:none;vertical-align:-.12em;margin-right:.3em}#gateMsg{max-width:320px;overflow-wrap:anywhere}
 #acct{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:28px 0 24px;font-size:13px;opacity:.75}#acct button{padding:6px 10px}</style>
 <style>/* Lucian UX/UI Prompt #401 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#401 */
 .u401{position:relative;display:grid;justify-items:center;padding:6px 0;--ux-accent:light-dark(#6A57F2,#B7A4FF);--ux-ease:cubic-bezier(.2,.8,.2,1);--ux-spring:cubic-bezier(.34,1.45,.64,1)}
@@ -578,7 +578,7 @@ db.collection('board').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)r
 .u401-b.is-busy .u401-lb .s1,.u401-b.is-ok .u401-lb .s2{opacity:1;transform:none;filter:none}
 .u401-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
-<div id="gate"><h1>우리집 한눈에</h1><div id="gateBody"><p>불러오는 중…</p></div><p id="gateMsg" role="alert"></p></div>
+<div id="gate"><h1><svg class="hic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>우리집 한눈에</h1><div id="gateBody"><p>불러오는 중…</p></div><p id="gateMsg" role="alert"></p></div>
 <footer id="acct" hidden><span id="famTitle"></span><button type="button" id="imp">기록 가져오기</button><button type="button" id="logout">로그아웃</button><input type="file" id="impFile" accept=".json,application/json" hidden></footer>
 <script type="module">
 // 구글 로그인 · 가족 · Firestore 저장 (GitHub Pages 버전 전용)
@@ -634,7 +634,7 @@ function googleButton(){
  b.onclick=()=>{if(b.classList.contains('is-busy')||b.classList.contains('is-ok'))return;
   msg('');lb.style.width=sp[0].offsetWidth+'px';void lb.offsetWidth;state('is-busy',1,'Google에 연결하는 중이에요');
   signing=signInWithPopup(auth,new GoogleAuthProvider()).then(()=>{state('is-ok',2,'Google 계정으로 로그인했어요');return wait(900)},e=>{state('',0,'');
-   if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/popup-blocked'?'팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.':'로그인하지 못했어요. ('+e.code+')')})};
+   if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/popup-blocked'?'팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.':'로그인하지 못했어요. ('+(e.code||[e.name,e.message,String(e.stack||'').match(/firebase[\w-]*\.js:\d+:\d+/)?.[0]].filter(Boolean).join(' / ')||String(e))+')')})};
 }
 
 const ua=navigator.userAgent,inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);

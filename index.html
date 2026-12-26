@@ -550,6 +550,9 @@ db.collection('board').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)r
 #gate button.go{background:var(--ink);color:var(--bg);border:0}#gate h1{font-size:22px;margin:0}h1 .hic{display:inline-block;width:1em;height:1em;fill:none;vertical-align:-.12em;margin-right:.3em}#gateMsg{max-width:320px;overflow-wrap:anywhere}
 #acct{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:28px 0 24px;font-size:13px;opacity:.75}#acct button{padding:6px 10px}#acct .famCount{flex-basis:100%;text-align:center;font-size:12px}#gate{overflow:auto;place-content:safe center}
 #gateBody p.small,#gateBody label.small{font-size:13px;opacity:.75;margin:0}#gate textarea{font:inherit;font-size:13px;padding:10px;border-radius:10px;border:1px solid var(--line);background:none;color:inherit;resize:none;word-break:break-all}
+#gate{word-break:keep-all}#gate textarea{word-break:break-all}#gateBody p.small span{display:block}#gateBody p.small span+span{margin-top:8px}#gateBody p.small b{opacity:1}
+#gate button.copied{animation:pop .35s ease;border-color:var(--ink);font-weight:700}#gate button.turned{animation:pop .35s ease}
+@keyframes pop{40%{transform:scale(.95)}70%{transform:scale(1.03)}}@media (prefers-reduced-motion:reduce){#gate button.copied,#gate button.turned{animation:none}}
 #gate .pin{text-align:center;letter-spacing:.2em}#gate .pin::placeholder{letter-spacing:0}#gate input[type=checkbox]{width:18px;height:18px;padding:0;margin:0 6px 0 0;vertical-align:-4px;accent-color:var(--ink)}#gate .code{max-width:17ch;justify-self:center;font-size:18px;font-weight:700;letter-spacing:.04em;user-select:all;margin:0}#gate button:disabled{opacity:.4}
 #gate .people{list-style:none;padding:0;margin:4px 0;text-align:left;font-size:14px}#gate .people li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}#gate .people button{padding:4px 10px;font-size:12px}</style>
 <style>/* Lucian UX/UI Prompt #401 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#401 */
@@ -684,6 +687,11 @@ const pinInput=(id,label)=>`<input id="${id}" class="pin" type="password" inputm
 const busy=(btn,fn)=>async()=>{const b=$(btn);if(b.disabled)return;b.disabled=true;msg('');
  try{await fn()}catch(e){msg(e.user||'처리하지 못했어요. ('+(e.code||e.name||e)+')')}finally{b.disabled=false}};
 const bad=t=>({user:t});
+const lines=(...a)=>`<p class="small">${a.map(x=>`<span>${x}</span>`).join('')}</p>`;
+const PIN_HELP=lines('기록은 잠근 상태로 저장돼요.','가족 암호는 <b>가족을 초대할 때</b>와<br><b>새 기기를 추가할 때</b> 써요.','평소에는 묻지 않아요.','초대한 가족에게는 말로 알려 주세요.');
+// 눌렀다는 걸 버튼 자체로 보여 준다
+function copyOn(btn,text,fail){const b=$(btn),label=b.textContent;let t;
+ b.onclick=()=>(navigator.clipboard?.writeText(text)||Promise.reject()).then(()=>{msg('');clearTimeout(t);b.classList.remove('copied');void b.offsetWidth;b.classList.add('copied');b.textContent='✓ 복사됨';t=setTimeout(()=>{b.classList.remove('copied');b.textContent=label},1600)},fail)}
 const readPin=()=>{const a=$('pin1').value,b=$('pin2').value;if(!/^\d{6}$/.test(a))throw bad('숫자 6자리를 넣어 주세요.');if(a!==b)throw bad('두 번 넣은 숫자가 서로 달라요.');return a};
 const now=()=>Date.now();
 
@@ -692,16 +700,15 @@ async function lockSet(fid,key,pin){const code=newRecovery();
  return{code,fields:{v:2,counted:true,chk:await enc(key,'ok'),pin:await enc(key,pin),rec:await wrapKey(code,'rec:'+fid,key)}}}
 
 function codeScreen(code,done){
- show(`<p><b>복구 코드</b></p><p class="code" id="code">${code}</p><p class="small">휴대폰을 바꾸거나 로그아웃한 뒤 다시 들어올 때 필요해요. 이 화면을 닫으면 다시 볼 수 없고, 운영자도 몰라요.</p>
- <button type="button" id="copy">복사하기</button><button type="button" id="file">파일로 저장</button><label class="small"><input type="checkbox" id="kept"> 복구 코드를 저장했어요</label><button type="button" class="go" id="next" disabled>계속</button>`);
- $('copy').onclick=()=>navigator.clipboard?.writeText(code).then(()=>msg('복사했어요.'),()=>msg('복사하지 못했어요. 직접 적어 주세요.'));
- $('file').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['우리집 한눈에 복구 코드\n'+code+'\n'],{type:'text/plain'}));a.download='우리집-복구코드.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
- $('kept').onchange=e=>{$('next').disabled=!e.target.checked};
- $('next').onclick=done;
+ show(`<p><b>복구 코드</b></p><p class="code" id="code">${code}</p>${lines('휴대폰을 바꾸거나 로그아웃한 뒤<br>다시 들어올 때 필요해요.','이 화면을 닫으면 다시 볼 수 없고,<br>운영자도 몰라요.','<b>메모처럼 나만 보는 곳에 꼭 적어 두세요.</b>')}
+ <button type="button" id="copy">복사하기</button><button type="button" id="next">복구 코드를 저장했어요</button>`);
+ copyOn('copy',code,()=>msg('복사하지 못했어요. 직접 적어 주세요.'));
+ // 한 번 누르면 '계속'으로 바뀌고, 다시 누르면 넘어간다. 연달아 눌러 지나치지 않게 잠깐 기다린다
+ let ready=0;$('next').onclick=()=>{const b=$('next');if(!ready){ready=Date.now()+600;b.textContent='계속';b.classList.add('go','turned');return}if(Date.now()>=ready)done()};
 }
 
 function createScreen(u){
- show(`<p>우리 가족을 만들어 주세요.</p><input id="famName" maxlength="20" placeholder="예: 햇살네" aria-label="가족 이름">${pinInput('pin1','가족 암호 (숫자 6자리)')}${pinInput('pin2','한 번 더')}<button class="go" id="mk">가족 만들기</button><button id="out">다른 계정으로</button>`);
+ show(`<p>우리 가족을 만들어 주세요.</p>${PIN_HELP}<input id="famName" maxlength="20" placeholder="예: 햇살네" aria-label="가족 이름">${pinInput('pin1','가족 암호 (숫자 6자리)')}${pinInput('pin2','한 번 더')}<button class="go" id="mk">가족 만들기</button><button id="out">다른 계정으로</button>`);
  $('out').onclick=()=>signOut(auth);
  $('mk').onclick=busy('mk',async()=>{
   if((await getDoc(fam_(u.uid))).data()){const b=writeBatch(db);b.set(doc(db,'users',u.uid),{familyId:u.uid});await b.commit();return start(u)}
@@ -712,7 +719,7 @@ function createScreen(u){
 }
 // 암호화 전에 만든 가족: 암호를 정하고 기록을 옮긴다
 function upgradeScreen(u,fam){
- show(`<p>이제 기록을 잠가서 저장해요. 가족 암호를 정해 주세요.</p>${pinInput('pin1','숫자 6자리')}${pinInput('pin2','한 번 더')}<button class="go" id="up">암호 정하기</button>`);
+ show(`<p><b>가족 암호 정하기</b></p>${PIN_HELP}${pinInput('pin1','숫자 6자리')}${pinInput('pin2','한 번 더')}<button class="go" id="up">암호 정하기</button>`);
  $('up').onclick=busy('up',async()=>{const pin=readPin(),key=newKey(),{code,fields}=await lockSet(u.uid,key,pin);
   if(fam.counted)delete fields.counted;
   const b=writeBatch(db);b.set(fam_(u.uid),fields,{merge:true});if(!fam.counted)b.set(statsRef(),{n:increment(1)},{merge:true});
@@ -761,9 +768,9 @@ async function makeLink(kind){
  const url=location.origin+location.pathname+'#j='+fid+'.'+secret;
  show(`<p><b>${kind==='join'?'초대 링크':'새 기기 추가 링크'}</b></p><p class="small">${kind==='join'?'가족에게 직접 보내고, 가족 암호는 말로 알려 주세요.':'새 기기에서 열고, 같은 Google 계정으로 로그인해 주세요.'} 한 번만 쓸 수 있고 7일 뒤에 만료돼요.</p><textarea id="link" readonly rows="4" aria-label="링크">${url}</textarea>
  <button type="button" class="go" id="share">${navigator.share?'보내기':'복사하기'}</button>${navigator.share?'<button type="button" id="copy">복사하기</button>':''}<button type="button" id="back">뒤로</button>`);
- const copy=()=>navigator.clipboard?.writeText(url).then(()=>msg('복사했어요.'),()=>{$('link').select();msg('길게 눌러 복사해 주세요.')});
- $('share').onclick=()=>navigator.share?navigator.share({title:'우리집 한눈에',url}).catch(()=>{}):copy();
- if($('copy'))$('copy').onclick=copy;$('back').onclick=manageScreen;
+ const fail=()=>{$('link').select();msg('길게 눌러 복사해 주세요.')};
+ if(navigator.share){$('share').onclick=()=>navigator.share({title:'우리집 한눈에',url}).catch(()=>{});copyOn('copy',url,fail)}else copyOn('share',url,fail);
+ $('back').onclick=manageScreen;
 }
 async function manageScreen(){
  const {u,fid,key}=ctx,owner=u.uid===fid,people=(await getDocs(collection(db,'families',fid,'members'))).docs;

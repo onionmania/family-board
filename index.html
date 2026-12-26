@@ -30,9 +30,11 @@ dialog .cv .cd.td{box-shadow:inset 0 0 0 1.5px currentColor;font-weight:800}
 dialog .cv button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:800}
 .cg.pk{grid-template-columns:repeat(3,1fr);gap:8px;height:100%;justify-items:stretch}dialog .cv .pk button{font-size:15px}dialog .cv .pk button:not([aria-pressed=true]){color:var(--ink)}
 .cf{display:flex;gap:4px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}.cf span{flex:1}dialog .cv .cf button{height:32px;padding:0 10px;font-size:13px;font-weight:700}
-</style></head><body>
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#edf1f5" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12161e" media="(prefers-color-scheme: dark)"></head><body>
 
 <style>
+label .th{display:flex;align-items:center;gap:6px}#taxQ{width:20px;height:20px;min-height:0;padding:0;border-width:1.5px;border-radius:50%;font-size:12px;line-height:1;position:relative;opacity:.75}#taxQ::after{content:"";position:absolute;inset:-10px}
+#taxInfo{border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6}#taxInfo p{margin:0}#taxInfo ul{margin:4px 0 8px;padding-left:18px}#taxRe{min-height:36px;margin-top:8px;font-size:13px;border-width:1px}
 #note{background:var(--hot);color:var(--bg);padding:8px 14px;text-align:center;font-size:14px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 12px 56px}
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 4px 12px 8px}
@@ -180,7 +182,7 @@ newhome:['새로 입주할 집',[[['name','집 이름','text','새집'],['price'
 car:['자동차',[[['name','차 이름','text','예: 쏘렌토',1]],[['ins','보험사','text'],['insFee','보험료 (원)','money','예: 800,000']],[['insEnd','보험 만기일',D],['chk','정기검사 마감일',D]],[['oil','엔진오일 교체한 날',D],['oilM','교체 주기 (개월)',N,'12']],[['memo','메모','text','예: 타이어 교체, 정비소 번호']]]],
 phone:['모바일',[[['owner','누구 폰','text','나']],[['carrier','통신사','text','예: 헬로모바일'],['plan','요금제명','text']],[['start','가입한 날',D,,1],['end','갈아탈 날',D,,1]],[['fee','지금 요금','money'],['fee2','할인 뒤 요금','money']],[['call','통화','text','무제한'],['sms','문자','text','무제한']],[['dmode','데이터','dmode']],[['net','망','select',[['','선택'],['SKT망','SKT망'],['KT망','KT망'],['LG U+망','LG U+망']]],['gen','세대','select',[['','선택'],['5G','5G'],['LTE','4G (LTE)']]]]]],
 net:['인터넷',[[['name','이름','text','집 인터넷'],['carrier','통신사','isp']],[['plan','상품명','text'],['speed','속도','select',[['','선택'],['100M','100메가'],['500M','500메가'],['1G','1기가'],['2.5G','2.5기가'],['5G','5기가'],['10G','10기가']]]],[['start','가입한 날',D,,1],['end','약정 끝나는 날',D,,1]],[['fee','월 요금','money'],['gift','받은 사은품 (원)','money']],[['bundle','결합 할인 항목','text','예: 휴대폰 2대 결합'],['bundleFee','월 할인 금액 (원)','money','예: 11,000']],[['memo','메모','text','예: 위약금, 고객센터 번호']]]],
-deal:['주택',[[['name','집 이름','text','예: 첫 번째 집',1]],[['start','매수일',D],['end','매도일',D]],[['buy','매수가 (원)','man','5억이면 500,000,000'],['sell','매도가 (원)','man','안 팔았으면 비우기']],[['fee','매수 중개보수 (원)','man'],['sfee','매도 중개보수 (원)','man']],[['tax','취득세 (원)','man','자동 계산·수정 가능'],['interior','인테리어 비용 (원)','man']],[['loanOn','주택담보대출','sw']],[['bank','은행','text'],['loan','대출금 (원)','man']],[['loanStart','대출 실행일',D],['years','대출 기간 (년)',N]],[['firstPay','첫 원금 납입일',D],['unit','회당 원금 (원)','man','비우면 자동']],[['rate','처음 금리 (연 %)',N],['fixYears','고정 기간 (년)',N,'전부 고정이면 비움']],[['cycle','변동 주기 (개월)',N,'6'],['grace','거치 기간 (개월)',N]],[['method','상환 방식','select',[['','원리금균등'],['principal','원금균등'],['bullet','만기일시']]],['prepaid','중도상환 합계 (원)','man']],[['vrates','변동 금리','vr']]]],
+deal:['주택',[[['name','집 이름','text','예: 첫 번째 집',1]],[['start','매수일',D],['end','매도일',D]],[['buy','매수가 (원)','man','5억이면 500,000,000'],['sell','매도가 (원)','man','안 팔았으면 비우기']],[['fee','매수 중개보수 (원)','man'],['sfee','매도 중개보수 (원)','man']],[['tax','취득세+교육세 (원)','man','자동 계산·수정 가능'],['interior','인테리어 비용 (원)','man']],[['loanOn','주택담보대출','sw']],[['bank','은행','text'],['loan','대출금 (원)','man']],[['loanStart','대출 실행일',D],['years','대출 기간 (년)',N]],[['firstPay','첫 원금 납입일',D],['unit','회당 원금 (원)','man','비우면 자동']],[['rate','처음 금리 (연 %)',N],['fixYears','고정 기간 (년)',N,'전부 고정이면 비움']],[['cycle','변동 주기 (개월)',N,'6'],['grace','거치 기간 (개월)',N]],[['method','상환 방식','select',[['','원리금균등'],['principal','원금균등'],['bullet','만기일시']]],['prepaid','중도상환 합계 (원)','man']],[['vrates','변동 금리','vr']]]],
 item:['디데이',[[['name','제목','text','예: 결혼기념일',1]],[['mode','어떻게 셀까요','select',[['until','그날까지 남은 날'],['since','그날부터 지난 날'],['yearly','매년 돌아오는 날']]]],[['date','날짜',D,,1],['from','시작한 날 (백분율용)',D]],[['art','그림','select',Object.entries(ART).map(([k,v])=>[k,v[0]])]]]]};
 
 for(const k in FORMS)if(DEFCAT[k]!=='tel')FORMS[k][1].unshift([['cat','카테고리','cat']]);
@@ -445,7 +447,13 @@ const d={};vrUI();for(const k of['loan','rate','years','grace','prepaid','method
 const sold=$('f-end').value;d.end=sold;const x=loanCalc(d,sold||iso(today()));q.hidden=!x;if(!x){q.innerHTML='';return}
 const f=v=>Math.round(v*10000).toLocaleString('ko-KR')+'원';
 q.innerHTML=''+(d.loanStart?`<p class="big">${sold?'매도일 잔액':'남은 잔액'} <b>${f(x.left)}</b></p><p>납입 ${x.k} / ${x.n}회 · 갚은 비율 ${x.done}% · 낸 이자 약 ${f(x.int)}</p><p>만기까지 총 이자 약 ${f(x.total)}</p>${loanChart(x,d)}`:'<p>대출 실행일을 넣으면 남은 잔액과 그래프가 나와요.</p>')}
-function hint(){loanUI();}
+// 1주택 매매 기준: 취득세 + 지방교육세(취득세의 10%). 2020년 전 6억~9억은 2%
+const taxOf=(won,date)=>{if(!(won>0))return 0;const r=won<=6e8?1:won<=9e8?(date&&date<'2020-01-01'?2:Math.round((won*2/3e8-3)*100)/100):3;return Math.round(won*r*1.1/100)};
+function autoTax(force){const el=$('f-tax');if(!el||cur?.type!=='deal')return;if(force)delete el.dataset.man;if(el.dataset.man)return;const t=taxOf(num0($('f-buy').value),$('f-start').value);el.value=t?t.toLocaleString('ko-KR'):''}
+function taxHelp(){const el=$('f-tax');if(!el)return;const l=el.closest('label'),h=document.createElement('span');h.className='th';h.append(l.firstChild);
+h.insertAdjacentHTML('beforeend','<button type="button" id="taxQ" aria-label="계산 방법" aria-expanded="false">?</button>');l.prepend(h);
+l.closest('.fr').insertAdjacentHTML('afterend',`<div id="taxInfo" hidden><p><b>집 한 채를 살 때 기준</b></p><ul><li>6억 이하: 1.1% (취득세 1% + 교육세 0.1%)</li><li>6억~9억: 1.1~3.3% (가격이 높을수록 올라가요)</li><li>9억 초과: 3.3% (3% + 0.3%)</li></ul><p>전용 85㎡를 넘으면 농어촌특별세 0.2%가 더 붙어요. 여러 채 중과, 생애최초 감면은 반영하지 않으니 실제 낸 금액이 다르면 직접 고쳐 주세요.</p><button type="button" id="taxRe">다시 계산하기</button></div>`)}
+function hint(){autoTax();loanUI();}
 function openForm(id,type,vals){cur={id,type};const [title,rows]=FORMS[type],d=vals||S[id]||{};
 if(type==='school'&&!d.end&&S.child?.start)d.end=entry(S.child.start);
 $('dlgT').textContent=title;
@@ -455,6 +463,7 @@ $('f').innerHTML=rows.map(r=>{const hasD=r.some(x=>x[2]===D);return `<div class=
 +(hasD?'<div id="cal" hidden></div>':'')}).join('')
 +`<p id="err" role="alert"></p><div class="row"><button class="go" id="save">저장</button><button type="button" id="cancel">취소</button>${S[id]?'<button type="button" id="del">지우기</button>':''}</div>`;
 cal=$('cal')?makeCal($('cal'),v=>{if(activeK){setDate(activeK,v);const b=$('b-'+activeK);closeCal();b.focus({preventScroll:true})}},()=>{if(activeK){setDate(activeK,'');closeCal()}}):null;activeK=null;
+if(type==='deal')taxHelp();
 if(type==='deal')for(const k of['tax']){const el=$('f-'+k);if(el?.value)el.dataset.man=1}
 hint();syncChips();syncData();if(!$('dlg').open)$('dlg').showModal()}
 function openPicker(){cur=null;cal=null;activeK=null;$('dlgT').textContent='무엇을 추가할까요?';
@@ -474,7 +483,6 @@ const rec=REC[cur.type]||cur.type==='chk';if(rec&&num(v.date)>today())return bad
 if(['child','home','phone'].includes(cur.type)&&num(v.start)>today())return bad('시작 날짜가 아직 오지 않은 날이에요.','start');
 $('save').disabled=true;try{await put(cur.id,rec?{...S[cur.id],...v,type:'rec',kind:cur.type}:{...v,type:cur.type});$('dlg').close();toast(db?'저장했어요.':'화면에만 반영했어요.')}catch{bad('저장하지 못했어요. 편집 권한이나 인터넷 연결을 확인해 주세요.');$('save').disabled=false}});
 $('f').addEventListener('input',e=>{const i=e.target;if(i.id==='isp'){const etc=i.value==='etc',t=$('ispT');t.hidden=!etc;$('f-carrier').value=etc?t.value:i.value}if(i.id==='ispT')$('f-carrier').value=i.value;if('vr' in i.dataset){const a=$('f-vrates').value.split(','),j=+i.dataset.vr;while(a.length<=j)a.push('');a[j]=i.value;$('f-vrates').value=a.join(',')}if('comma' in i.dataset){const c=i.selectionStart,n=i.value.slice(0,c).replace(/\D/g,'').length,dg=i.value.replace(/\D/g,''),v=dg?(+dg).toLocaleString('ko-KR'):'';i.value=v;let pos=0,k=0;while(pos<v.length&&k<n){if(/\d/.test(v[pos]))k++;pos++}i.setSelectionRange(pos,pos)}if(i.id==='f-tax')i.dataset.man=1;
-if(i.id==='f-buy'){const b=num0(i.value)/10000,rt=b<=0?0:b<=60000?1:b<=90000?b/10000*2/3-3:3;const el=$('f-tax');if(el&&!el.dataset.man)el.value=b>0?Math.round(b*rt/100*10000).toLocaleString('ko-KR'):''}
 hint()});
 $('f').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.m){if($('f-start').value)setDate('end',addM($('f-start').value,+b.dataset.m));else $('err').textContent=cur.type==='pass'?'발급일을 먼저 넣어 주세요.':'가입한 날을 먼저 넣어 주세요.'}
@@ -484,6 +492,8 @@ if('sw' in b.dataset){const i=$('f-loanOn'),on=i.value!=='1';i.value=on?'1':'';b
 if(b.dataset.o)$('f-owner').value=b.dataset.o;
 if(b.dataset.dm){$('f-dmode').value=b.dataset.dm;syncData()}
 if(b.dataset.d)toggleCal(b.dataset.d);
+if(b.id==='taxQ'){const p=$('taxInfo');p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)}
+if(b.id==='taxRe')autoTax(true);
 if(b.id==='cancel')$('dlg').close();
 if(b.id==='del'){const id=cur.id,old=S[id];try{await put(id,null);undoDoc=[id,old];$('dlg').close();toast('지웠어요.',1)}catch{$('err').textContent='지우지 못했어요. 다시 시도해 주세요.'}}});
 $('undo').onclick=async()=>{try{if(undoDoc)await put(...undoDoc);undoDoc=null;$('toast').hidden=true}catch{toast('되돌리지 못했어요.')}};
@@ -553,6 +563,14 @@ db.collection('board').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)r
 #gate{word-break:keep-all}#gate textarea{word-break:break-all}#gateBody p.small span{display:block}#gateBody p.small span+span{margin-top:8px}#gateBody p.small b{opacity:1}
 #gate button.copied{animation:pop .35s ease;border-color:var(--ink);font-weight:700}#gate button.turned{animation:pop .35s ease}
 @keyframes pop{40%{transform:scale(.95)}70%{transform:scale(1.03)}}@media (prefers-reduced-motion:reduce){#gate button.copied,#gate button.turned{animation:none}}
+.exp{display:none!important}
+#gate button:not(.u401-b),#gate input,#gate textarea,#acct button,#exitAsk button{border:1.5px solid color-mix(in srgb,currentColor 45%,transparent)}
+#gate button.go{border-color:var(--ink)}#acct{opacity:1}#famTitle{opacity:.7;width:100%;text-align:center}
+#exitAsk{position:fixed;inset:0;z-index:60;background:#0b1a22a8;display:grid;place-items:center;padding:24px}#exitAsk[hidden]{display:none}
+#exitAsk>div{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;width:min(100%,300px);display:grid;gap:10px;text-align:center}#exitAsk p{margin:0}#exitMsg:empty{display:none}#exitAsk button{font:inherit;padding:11px;border-radius:10px;background:none;color:inherit;cursor:pointer}#exitAsk #stay{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}@keyframes fade{from{opacity:0}}
+dialog[open]{animation:rise .22s cubic-bezier(.2,.7,.2,1)}dialog[open]::backdrop{animation:fade .22s}
+#gate:not([hidden]){animation:fade .18s}#gateBody>*{animation:rise .26s cubic-bezier(.2,.7,.2,1) backwards}#exitAsk:not([hidden]){animation:fade .18s}#exitAsk>div{animation:rise .22s}#cal:not([hidden]) .cv,#taxInfo:not([hidden]){animation:rise .2s}
 #gate .pin{text-align:center;letter-spacing:.2em}#gate .pin::placeholder{letter-spacing:0}#gate input[type=checkbox]{width:18px;height:18px;padding:0;margin:0 6px 0 0;vertical-align:-4px;accent-color:var(--ink)}#gate .code{max-width:17ch;justify-self:center;font-size:18px;font-weight:700;letter-spacing:.04em;user-select:all;margin:0}#gate button:disabled{opacity:.4}
 #gate .people{list-style:none;padding:0;margin:4px 0;text-align:left;font-size:14px}#gate .people li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}#gate .people button{padding:4px 10px;font-size:12px}</style>
 <style>/* Lucian UX/UI Prompt #401 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#401 */
@@ -591,7 +609,8 @@ db.collection('board').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)r
 .u401-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <div id="gate"><h1><svg class="hic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>우리집 한눈에</h1><div id="gateBody"><p>불러오는 중…</p></div><p id="gateMsg" role="alert"></p></div>
-<footer id="acct" hidden><span id="famTitle"></span><button type="button" id="manage">가족 관리</button><button type="button" id="imp">기록 가져오기</button><button type="button" id="logout">로그아웃</button><input type="file" id="impFile" accept=".json,application/json" hidden><div class="famCount"></div></footer>
+<footer id="acct" hidden><span id="famTitle"></span><button type="button" id="manage">가족 관리</button><button type="button" id="data">기록 관리</button><button type="button" class="inst" hidden>앱 설치</button><button type="button" id="logout">로그아웃</button><input type="file" id="impFile" accept=".json,application/json" hidden><div class="famCount"></div></footer>
+<div id="exitAsk" role="alertdialog" aria-modal="true" aria-labelledby="exitT" hidden><div><p id="exitT"><b>앱을 닫을까요?</b></p><p id="exitMsg" role="status"></p><button type="button" id="stay">계속 보기</button><button type="button" id="leave">닫기</button></div></div>
 <script type="module">
 // 기기에서 잠그고 여는 함수 (서버에는 잠긴 값만 간다)
 const te=new TextEncoder(),td=new TextDecoder(),C=()=>globalThis.crypto.subtle;
@@ -786,10 +805,18 @@ async function manageScreen(){
  $('close').onclick=()=>{gate.hidden=true};
 }
 
+function dataScreen(){
+ show(`<p><b>기록 관리</b></p><button type="button" id="out1">기록 내보내기</button><button type="button" id="imp">기록 가져오기</button><button type="button" id="close">닫기</button>`);
+ $('close').onclick=()=>{gate.hidden=true};
+ $('imp').onclick=()=>{gate.hidden=true;$('impFile').click()};
+ $('out1').onclick=()=>{show(`<p><b>기록을 내보낼까요?</b></p>${lines('가족 기록 전체가 파일 하나로 저장돼요.','이 파일은 잠겨 있지 않아요.<br><b>다른 사람에게 보내지 마세요.</b>')}<button type="button" class="go" id="yes">내보내기</button><button type="button" id="back">취소</button>`);
+  $('back').onclick=dataScreen;$('yes').onclick=()=>{gate.hidden=true;$('exp').click()}};
+}
+
 function loginScreen(){
  if(inApp){show('<p>앱 안의 브라우저에서는 구글 로그인이 막혀요. Chrome이나 Safari에서 열어 주세요.</p><button class="go" id="ext">다른 브라우저로 열기</button>');
   $('ext').onclick=()=>{if(/KAKAOTALK/i.test(ua))location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);else navigator.clipboard?.writeText(location.href).then(()=>msg('주소를 복사했어요. 브라우저에 붙여 넣어 주세요.'),()=>msg(location.href))};return}
- show(GOOGLE_BTN+'<p class="small famCount"></p>');googleButton();showCount();
+ show(GOOGLE_BTN+'<button type="button" class="inst" hidden>앱 설치</button><p class="small famCount"></p>');installButtons(!!installEvent);googleButton();showCount();
 }
 
 let entered=false;
@@ -808,11 +835,11 @@ async function start(u){
 function enter(u,fid,fam,key){
  gate.hidden=true;if(entered)return;entered=true;ctx={u,fid,fam,key};
  const store=adapter(fid,key);
- $('acct').hidden=false;$('famTitle').textContent=fam.name||'';showCount();
+ $('acct').hidden=false;$('famTitle').textContent=fam.name?'가족 이름: '+fam.name:'';history.replaceState(history.state,'');showCount();
  window.__dbReady(store);
  $('manage').onclick=()=>manageScreen().catch(e=>{show('<p>불러오지 못했어요.</p><button id="close">닫기</button>');$('close').onclick=()=>{gate.hidden=true};msg(String(e.code||e))});
  $('logout').onclick=async()=>{if(!confirm('로그아웃하면 이 기기의 열쇠도 지워요. 다시 들어오려면 복구 코드나 기기 추가 링크가 필요해요. 로그아웃할까요?'))return;localStorage.removeItem(keyName(u));await signOut(auth);location.reload()};
- $('imp').onclick=()=>$('impFile').click();
+ $('data').onclick=()=>dataScreen();
  $('impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   let docs;try{docs=parseImport(await f.text())}catch{return alert('family-board 기록 파일이 아니에요. 아무것도 바꾸지 않았어요.')}
   try{if(await store.count()&&!confirm(`기록 ${Object.keys(docs).length}건을 가져올까요? 같은 항목은 파일 내용으로 바뀌어요.`))return;
@@ -823,4 +850,28 @@ window.addEventListener('hashchange',()=>{if(/^#j=/.test(location.hash))location
 let started=false;
 onAuthStateChanged(auth,u=>{if(!u){if(started)return location.reload();return loginScreen()}started=true;
  signing.then(()=>start(u)).catch(e=>{show('<p>불러오지 못했어요.</p><button class="go" id="re">다시 시도</button>');msg(e.code==='permission-denied'?'권한이 없어요. 보안 규칙이 적용됐는지 확인해 주세요.':String(e.code||e));$('re').onclick=()=>location.reload()})});
+// 앱 설치 · 뒤로가기 · 기록 관리 (GitHub Pages 버전 전용)
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+let installEvent=null;
+const installButtons=on=>document.querySelectorAll('.inst').forEach(b=>b.hidden=!on);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;installButtons(true)});
+window.addEventListener('appinstalled',()=>{installEvent=null;installButtons(false)});
+document.addEventListener('click',async e=>{if(!e.target.closest('.inst')||!installEvent)return;const ev=installEvent;installEvent=null;installButtons(false);await ev.prompt()});
+
+// 뒤로가기: 열린 창이 있으면 그 창만 닫고, 없으면 닫을지 묻는다
+const q=id=>document.getElementById(id);
+let armed=false;
+function arm(){if(armed||!entered||!q('exitAsk').hidden)return;history.pushState({guard:1},'');armed=true}
+document.addEventListener('pointerdown',arm,true);document.addEventListener('keydown',arm,true);
+function closeTop(){
+ if(q('dlg').open){const c=q('cal');if(c&&!c.hidden){c.hidden=true;return true}q('dlg').close();return true}
+ if(q('kid').open){q('kid').close();return true}
+ if(!q('gate').hidden){const b=q('back')||q('close');if(b)b.click();return true}
+ return false}
+window.addEventListener('popstate',()=>{if(!armed)return;armed=false;
+ if(!q('exitAsk').hidden)return;
+ if(closeTop())return arm();
+ q('exitAsk').hidden=false;q('exitMsg').textContent='';q('stay').focus()});
+q('stay').onclick=()=>{q('exitAsk').hidden=true;arm()};
+q('leave').onclick=()=>{history.back();window.close();setTimeout(()=>{q('exitMsg').textContent='뒤로가기를 한 번 더 누르면 닫혀요.'},400)};
 </script></body></html>

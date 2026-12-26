@@ -582,9 +582,9 @@ db.collection('board').onSnapshot(q=>{if(q.metadata?.fromCache&&!q.docs.length)r
 <footer id="acct" hidden><span id="famTitle"></span><button type="button" id="imp">기록 가져오기</button><button type="button" id="logout">로그아웃</button><input type="file" id="impFile" accept=".json,application/json" hidden></footer>
 <script type="module">
 // 구글 로그인 · 가족 · Firestore 저장 (GitHub Pages 버전 전용)
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
-import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
-import {getFirestore,doc,collection,getDoc,getDocs,writeBatch,onSnapshot} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+import {getFirestore,doc,collection,getDoc,getDocs,writeBatch,onSnapshot} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 
 const app=initializeApp({apiKey:"AIzaSyD5BeLp60_rLkbvDuNyaiF7Wwm88UcdTdY",authDomain:"family-board-5fbb5.firebaseapp.com",projectId:"family-board-5fbb5",storageBucket:"family-board-5fbb5.firebasestorage.app",messagingSenderId:"892474295027",appId:"1:892474295027:web:8da5d0aabb87d7e5f32d86"});
 const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
@@ -634,7 +634,7 @@ function googleButton(){
  b.onclick=()=>{if(b.classList.contains('is-busy')||b.classList.contains('is-ok'))return;
   msg('');lb.style.width=sp[0].offsetWidth+'px';void lb.offsetWidth;state('is-busy',1,'Google에 연결하는 중이에요');
   signing=signInWithPopup(auth,new GoogleAuthProvider()).then(()=>{state('is-ok',2,'Google 계정으로 로그인했어요');return wait(900)},e=>{state('',0,'');
-   if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/popup-blocked'?'팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.':'로그인하지 못했어요. ('+(e.code||[e.name,e.message,String(e.stack||'').match(/firebase[\w-]*\.js:\d+:\d+/)?.[0]].filter(Boolean).join(' / ')||String(e))+')')})};
+   if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')msg(e.code==='auth/popup-blocked'?'팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.':'로그인하지 못했어요. ('+(e.code||[e.name,e.message,(String(e.stack||'').match(/[\w.-]+\.js:\d+:\d+/g)||[]).slice(0,5).join(' < '),'SDK 12.19.0'].filter(Boolean).join(' / ')||String(e))+')')})};
 }
 
 const ua=navigator.userAgent,inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);

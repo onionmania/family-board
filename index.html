@@ -58,7 +58,7 @@ header svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8
 .grp .ic{color:var(--ac);width:26px;height:26px;display:block}.r1 .ic{grid-row:1/span 2}.r1 .c:not(:has(.pb)) .ic{grid-row:1}.grp h2{display:flex;align-items:center;gap:12px}:is(.r2,.r3,.r4) .ic{width:20px;height:20px;margin-bottom:4px}
 .r1 .c:not(:has(.ic)){grid-template-columns:minmax(0,1fr) auto}.r1 .c:not(:has(.ic)) .pb{grid-column:1/-1}
 .c:active{opacity:.6}
-.c.slot{opacity:.4;background:var(--track);border-radius:12px;outline:2px dashed var(--ac);outline-offset:-1px}.float{position:fixed;z-index:20;pointer-events:none;background:var(--card);border-radius:14px;padding:0 10px;box-shadow:0 14px 30px 4px #0005;transform:scale(1.03)}.float .rw{margin:0;grid-template-columns:minmax(0,1fr)}.float .r1 .c{grid-template-columns:26px minmax(0,1fr) auto}
+.r1 .c.tblc{display:block;padding:10px 0 4px}.tblc:active{opacity:1}.tg{display:grid;grid-template-columns:40px repeat(var(--cols),minmax(0,1fr));justify-items:stretch;text-align:center}.tg>span[class^=p-]{padding-bottom:6px}.c .tg .tag{display:inline-block;margin:0;font-size:12px;padding:2px 10px}.tg .rl{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;font-size:12px;color:var(--sub);border-top:1px solid var(--line)}.tg .rl .ic{width:18px;height:18px;color:var(--sub);margin:0}.cell{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:60px;border-top:1px solid var(--line);color:var(--ink)}.cell:active{opacity:.6}.cell .n{font-size:19px}.cell small{font-size:11px;color:var(--sub);line-height:1.3}.cell.none,.cell.out{color:var(--sub);opacity:.6}.cell.gone{opacity:.25}.c.tblc.into{outline:2px dashed var(--sub);outline-offset:4px;border-radius:10px}.r1 .c.same .tag{display:none}.rw[hidden]{display:none}.tback{display:block;margin:4px auto 6px;min-height:36px;font-size:13px;border:0;color:var(--sub)}.c.slot{opacity:.4;background:var(--track);border-radius:12px;outline:2px dashed var(--ac);outline-offset:-1px}.float{position:fixed;z-index:20;pointer-events:none;background:var(--card);border-radius:14px;padding:0 10px;box-shadow:0 14px 30px 4px #0005;transform:scale(1.03)}.float .rw{margin:0;grid-template-columns:minmax(0,1fr)}.float .r1 .c{grid-template-columns:26px minmax(0,1fr) auto}
 #empty{text-align:center;padding:48px 16px;color:var(--sub);font-size:15px}
 dialog{border:0;border-radius:24px;padding:22px;width:min(94vw,440px);max-height:90dvh;overflow:auto;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0b1a22a8}
 dialog h2{font-size:22px}form{display:grid;gap:12px;margin-top:14px}label{display:grid;gap:4px;font-weight:500;font-size:15px}label small{font-weight:400;min-height:1.3em;font-size:13px;opacity:.8}
@@ -365,8 +365,15 @@ function carDues(d){const L=[];if(d.insEnd)L.push(['보험 만기',d.insEnd,pct(
 const age=d=>{const b=new Date(d+'T00:00'),n=new Date();return Math.max(0,n.getFullYear()-b.getFullYear()-((n.getMonth()-b.getMonth()||n.getDate()-b.getDate())<0?1:0))};
 const whoOf=id=>/^(child|school|health|pass-child)$/.test(id)?'child':/^(chk|pass)-(dad|mom)$/.test(id)?id.split('-')[1]:'all';
 const rcls=ids=>{const ty=ids.map(i=>S[i]?.type);return`rw r${ids.length}${ty.every(isTel)?' ri ri-'+(new Set(ty).size>1?'tel':ty[0]):''}`};
+const TBL=/^(chk-(dad|mom)|pass-(child|dad|mom)|health)$/;let tcards={};
+function table(has,taken){const ROWS=[['검진',I.health,{dad:'chk-dad',mom:'chk-mom',child:'health'}],['여권',I.pass,{dad:'pass-dad',mom:'pass-mom',child:'pass-child'}]].filter(r=>Object.values(r[2]).some(i=>has.has(i))),who=['dad','mom','child'].filter(w=>ROWS.some(r=>has.has(r[2][w])));
+const cell=(id,w,label)=>{const o=has.get(id),kind=o?'':taken.has(id)&&tcards[id]?' out':' none',sub=!o||label==='여권'?'':id==='health'?o.title.replace('검진',''):o.title.replace('검진 ','');
+return `<div class="cell p-${w}${kind}" role="button" tabindex="0" data-edit="${id}" aria-label="${esc(pnm(w))} ${label}">${o?`<b class="n ${o.nc||''}">${o.n}</b>${sub?`<small>${esc(sub)}</small>`:''}`:kind===' out'?'<small>따로 둠</small>':'—'}</div>`};
+return `<div class="c tblc" data-edit="tbl"><div class="tg" style="--cols:${who.length}"><span></span>${who.map(w=>`<span class="p-${w}"><b class="tag">${esc(pnm(w))}</b></span>`).join('')}${ROWS.map(([label,ic,m])=>`<span class="rl">${ic}${label}</span>${who.map(w=>cell(m[w],w,label)).join('')}`).join('')}</div></div>`}
+// 같은 사람 카드가 이어지면 이름표는 첫 카드에만
+function names(){for(const g of $('list').children){let prev=null;for(const r of g.querySelectorAll('.rw')){if(r.hidden)continue;const c=r.children.length===1?r.firstElementChild:null,w=c?.className.match(/\bp-\w+/)?.[0]||null;[...r.children].forEach(x=>x.classList.toggle('same',!!c&&!!w&&w===prev));prev=w}}}
 function render(){if(dragging){dragging.stale=1;return}
-const t=today(),w=new Date(),out=[],cat=d=>catOf(d.type,d.cat),add=(d,o)=>out.push([CATS.findIndex(x=>x[0]===cat(d)),o.k,card(o)]);
+const t=today(),w=new Date(),out=[],cat=d=>catOf(d.type,d.cat),add=(d,o)=>out.push([CATS.findIndex(x=>x[0]===cat(d)),o.k,card(o),o]);
 $('today').textContent=`${w.getFullYear()}년 ${w.getMonth()+1}월 ${w.getDate()}일 ${'일월화수목금토'[w.getDay()]}요일`;
 const c=S.child;
 if(c?.start){const n=t-num(c.start)+1,[b]=yearly(c.start);
@@ -386,14 +393,20 @@ add(d,{k:d.id,ic:I.home,title:d.name,n:priced?(hid?'●●●':(g>0?'+':'')+gain
 s:d.start?`${d.start.slice(0,4)}~${sold?d.end.slice(0,4):'현재'}`:''})});
 all.filter(d=>d.type==='item').map(d=>{let v,s,p=null,o;if(d.mode==='since'){const k=t-num(d.date);v=k<0?dday(-k):days(k+1);s=ko(d.date)+(k<0?'':' · '+span(d.date));o=9e6}else if(d.mode==='yearly'){const [k,y]=yearly(d.date);v=dday(k-t);s=`${ko(iso(k))}`+(y>0?` · ${y}주년`:'');p=y>0?pct(addM(iso(k),-12),iso(k)):null;o=k-t}else{const k=num(d.date)-t;v=dday(k);s=ko(d.date);if(d.from)p=pct(d.from,d.date);o=k<0?1e7-k:k}return{...d,v,s,p,o}}).sort((a,b)=>a.o-b.o).forEach(d=>add(d,{k:d.id,ic:SV('0 0 100 100',(ART[d.art]||ART.star)[1]),title:d.name,n:d.v,s:d.s,p:d.p}));
 all.filter(d=>d.type==='car').forEach(d=>{const L=carDues(d),x=L[0];add(d,{k:d.id,ic:I.car,title:d.name+(x?' '+x[0]:''),n:x?dday(num(x[1])-t):'<small>날짜 입력</small>',nc:x&&num(x[1])<t?'up':'',s:L.slice(1).map(q=>`${q[3]} ${dday(num(q[1])-t)}`).join(' · '),p:x?x[2]:null})});
-out.sort((a,b)=>a[0]-b[0]);const byId=new Map(out.map(o=>[o[1],o])),used=new Set(),grps=new Map();
+out.sort((a,b)=>a[0]-b[0]);
+// 검진·여권은 표로 묶음. 빼낸 것(layout.out)은 따로 카드로
+const taken=new Set(S.layout?.out||[]),inT=out.filter(o=>TBL.test(o[1])&&!taken.has(o[1]));tcards=Object.fromEntries(out.filter(o=>TBL.test(o[1])).map(o=>[o[1],o[2]]));
+if(inT.length>1){const has=new Map(inT.map(o=>[o[1],o[3]]));for(let i=out.length;i--;)if(has.has(out[i][1]))out.splice(i,1);out.unshift([0,'tbl',table(has,taken)])}
+const byId=new Map(out.map(o=>[o[1],o])),used=new Set(),grps=new Map();
 const putRow=ids=>{for(const o of ids.map(i=>byId.get(i))){const k=CATS[o[0]][0],G=grps.get(k)||grps.set(k,[]).get(k);if(G.cur!==ids){G.cur=ids;G.push([])}G[G.length-1].push(o)}};
-for(const q of S.layout?.rows||[]){const ids=String(q).split(',').filter(i=>byId.has(i)&&!used.has(i)).slice(0,4);ids.forEach(i=>used.add(i));if(ids.length)putRow(ids)}
-// 처음 배치: 검진끼리, 여권끼리 한 줄
-const AUTO=[['chk-dad','chk-mom'],['pass-child','pass-dad','pass-mom']];
-for(const i of byId.keys())if(!used.has(i)){const q=(AUTO.find(g=>g.includes(i))||[i]).filter(x=>byId.has(x)&&!used.has(x));q.forEach(x=>used.add(x));putRow(q)}
+const saved=[...(S.layout?.rows||[])].map(String);
+// 저장해 둔 배치에 표가 없으면 가족 칸 맨 위에
+if(byId.has('tbl')&&!saved.includes('tbl')){const i=saved.findIndex(q=>q.split(',').some(k=>TBL.test(k)||byId.get(k)?.[0]===0));if(i>=0)saved.splice(i,0,'tbl')}
+for(const q of saved){const ids=q.split(',').filter(i=>byId.has(i)&&!used.has(i)).slice(0,4);ids.forEach(i=>used.add(i));if(ids.length)putRow(ids)}
+for(const i of byId.keys())if(!used.has(i)){used.add(i);putRow([i])}
 const row=q=>`<div class="${rcls(q.map(o=>o[1]))}">${q.map(o=>o[2]).join('')}</div>`;
-$('list').innerHTML=[...grps].map(([k,G])=>`<section class="grp ${k}" aria-label="${CATS.find(x=>x[0]===k)[1]}">${k==='lif'?`<h2>${I.tel}생활·계약</h2>`:''}${G.map(row).join('')}</section>`).join('');$('empty').hidden=!!out.length||!ready;
+$('list').innerHTML=[...grps].map(([k,G])=>`<section class="grp ${k}" aria-label="${CATS.find(x=>x[0]===k)[1]}">${k==='lif'?`<h2>${I.tel}생활·계약</h2>`:''}${G.map(row).join('')}${k==='fam'&&[...taken].some(i=>tcards[i])?'<button type="button" class="tback">뺀 항목 표에 다시 넣기</button>':''}</section>`).join('');$('empty').hidden=!!out.length||!ready;
+names();
 $('hide').innerHTML=EYE+(hid?'<path d="M4 4l16 16"/>':'')+'</svg>';$('hide').setAttribute('aria-pressed',hid);
 if($('kid').open)drawKid();
 }
@@ -538,8 +551,9 @@ return new Promise(done=>{let ok=false;y.onclick=()=>{if(++i<3)return show();ok=
 $('dlgX').onclick=()=>$('dlg').close();
 $('undo').onclick=async()=>{try{if(undoDoc)await put(...undoDoc);undoDoc=null;$('toast').hidden=true}catch{toast('되돌리지 못했어요.')}};
 $('add').onclick=()=>{if(!ready)return toast('기록을 불러오는 중이에요. 잠시만 기다려 주세요.');openPicker()};
+document.addEventListener('click',e=>{if(!e.target.closest('.tback')||!ready)return;put('layout',{...(S.layout||{type:'order'}),type:'order',out:[]}).then(()=>toast('표에 다시 넣었어요.')).catch(()=>toast('저장하지 못했어요.'))});
 $('hide').onclick=()=>{hid=!hid;try{localStorage.hideMoney=hid?'1':'0'}catch{}render()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-edit],[data-new]');if(!b||b.closest('dialog')||skipClick||dragging)return;if(!ready)return toast('기록을 불러오는 중이에요. 잠시만 기다려 주세요.');const k=b.dataset.edit;if(k==='child'||k==='school'||k==='health')return openKid();if(k==='newhome'&&S.newhome)return openTab('home');if(/^(chk|pass)-/.test(k))return openTab(k.split('-')[1]);if(!b.dataset.new&&SECT[rec0(k)?.type])return openTab('v:'+k);if(b.dataset.new)openForm(b.dataset.new+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b.dataset.new);else{const id=b.dataset.edit,d=S[id];if(id==='home'&&d?.type!=='deal')openForm(id,'deal',{...d,name:d.name||'지금 집'});else openForm(id,d?.type||id)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-edit],[data-new]');if(!b||b.closest('dialog')||skipClick||dragging)return;if(!ready)return toast('기록을 불러오는 중이에요. 잠시만 기다려 주세요.');const k=b.dataset.edit;if(k==='tbl')return;if(k==='child'||k==='school'||k==='health')return openKid();if(k==='newhome'&&S.newhome)return openTab('home');if(/^(chk|pass)-/.test(k))return openTab(k.split('-')[1]);if(!b.dataset.new&&SECT[rec0(k)?.type])return openTab('v:'+k);if(b.dataset.new)openForm(b.dataset.new+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),b.dataset.new);else{const id=b.dataset.edit,d=S[id];if(id==='home'&&d?.type!=='deal')openForm(id,'deal',{...d,name:d.name||'지금 집'});else openForm(id,d?.type||id)}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
 
 // 길게 눌러 순서 바꾸기 (다른 묶음 위에 놓으면 묶음째로 이동)
@@ -547,14 +561,16 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 const rowsOf=()=>[...L.querySelectorAll('.rw')].map(q=>[...q.children].map(x=>x.dataset.edit));
 const fix=r=>{if(!r.children.length)r.remove();else r.className=rcls([...r.children].map(x=>x.dataset.edit))};
 // 바뀌기 전 위치에서 새 위치로 미끄러지듯 움직임
-function move(change){const els=[...L.querySelectorAll('.c')],from=els.map(e=>e.getBoundingClientRect());els.forEach(e=>e.getAnimations().forEach(a=>a.cancel()));change();if(still.matches)return;
+function move(change){const els=[...L.querySelectorAll('.c')],from=els.map(e=>e.getBoundingClientRect());els.forEach(e=>e.getAnimations().forEach(a=>a.cancel()));change();names();if(still.matches)return;
 els.forEach((e,i)=>{const q=e.getBoundingClientRect(),x=from[i].left-q.left,y=from[i].top-q.top;if(x||y)e.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:170,easing:'ease-out'})})}
 // 묶음째 옮길 때는 지나오며 바뀐 묶음 안 배치를 되돌림
 function restore(d){const G=d.c.closest('.grp');G.querySelectorAll('.rw').forEach(r=>r.remove());for(const[r,k]of d.rows){r.append(...k);G.append(r);fix(r)}}
 // 손가락 위치에 맞는 새 배치 (바꿀 것이 없으면 null)
 function target(d){const c=d.c,px=d.px,py=d.py,G=c.closest('.grp'),R=c.parentElement,inside=e=>{const q=e.getBoundingClientRect();return px>=q.left&&px<=q.right&&py>=q.top&&py<=q.bottom};
-if(inside(c))return null;
-for(const g of L.children){const q=g.getBoundingClientRect();if(g===G||py<q.top||py>q.bottom)continue;const below=G.compareDocumentPosition(g)&4,half=q.top+q.height/2;
+const T=G.querySelector('.tblc');d.into=!!T&&T!==c&&TBL.test(c.dataset.edit)&&inside(T);T?.classList.toggle('into',d.into);
+if(d.cell&&T&&T.compareDocumentPosition(R)&4&&R.hidden!==d.into)return()=>{R.hidden=d.into};
+if(d.into||inside(c))return null;
+for(const g of d.cell?[]:L.children){const q=g.getBoundingClientRect();if(g===G||py<q.top||py>q.bottom)continue;const below=G.compareDocumentPosition(g)&4,half=q.top+q.height/2;
 if(below&&py>half)return()=>{restore(d);G.before(g)};if(!below&&py<half)return()=>{restore(d);G.after(g)};return null}
 // 묶음 순서를 바꾼 동안에는 묶음 안 배치를 건드리지 않음
 if([...L.children].some((g,i)=>g!==d.order[i]))return null;
@@ -562,25 +578,31 @@ const solo=(r,after)=>{if(R.children.length===1&&(r===R||(after?r.nextElementSib
 const join=(x,after)=>{if((after?x.nextElementSibling:x.previousElementSibling)===c)return null;const r=x.parentElement;return()=>{after?x.after(c):x.before(c);fix(r);if(r!==R)fix(R)}};
 for(const x of G.querySelectorAll('.c[data-edit]')){if(x===c||!inside(x))continue;const q=x.getBoundingClientRect(),fx=(px-q.left)/q.width,fy=(py-q.top)/q.height,r=x.parentElement;
 if(r===R){if(fy<.2||fy>.8)return solo(R,fy>.5);const after=!!(c.compareDocumentPosition(x)&4);return()=>{after?x.after(c):x.before(c)}}
-if(r.children.length<4&&(fx<.3||fx>.7))return join(x,fx>.5);return solo(r,fy>.5)}
-const rs=[...G.querySelectorAll('.rw')];if(rs.some(inside))return null;
+if(x.dataset.edit!=='tbl'&&c.dataset.edit!=='tbl'&&r.children.length<4&&(fx<.3||fx>.7))return join(x,fx>.5);return solo(r,fy>.5)}
+const rs=[...G.querySelectorAll('.rw')].filter(r=>!r.hidden);if(rs.some(inside))return null;
 for(const r of rs){const q=r.getBoundingClientRect();if(py<q.top+q.height/2)return solo(r,false)}
 return solo(rs[rs.length-1],true)}
 function place(){const d=dragging;if(!d)return;const f=d.f.style;f.left=(d.px-d.ox)+'px';f.top=(d.py-d.oy)+'px';
 // 손가락이 거의 그대로면 다시 바꾸지 않음 (자리가 왔다 갔다 하는 것 방지)
 const y=d.py+scrollY;if(Math.hypot(d.px-d.lx,y-d.ly)<12||performance.now()<d.wait)return;
 const t=target(d);if(!t)return;move(t);d.lx=d.px;d.ly=y;d.wait=performance.now()+180;navigator.vibrate?.(5)}
-function start(){if(!st)return;const c=st.c,r=c.getBoundingClientRect(),f=document.createElement('div'),w=document.createElement('div'),k=c.cloneNode(true);
-k.removeAttribute('data-edit');k.removeAttribute('tabindex');w.className='rw r'+c.parentElement.children.length;w.append(k);f.append(w);f.className='float';f.style.width=(r.width+20)+'px';f.setAttribute('aria-hidden','true');document.body.append(f);
-dragging={c,f,ox:st.x-r.left+10,oy:st.y-r.top,px:st.x,py:st.y,lx:st.x,ly:st.y+scrollY,wait:0,order:[...L.children],old:JSON.stringify(rowsOf()),rows:[...c.closest('.grp').querySelectorAll('.rw')].map(r=>[r,[...r.children]])};
-c.classList.add('slot');place();navigator.vibrate?.(12);skipClick=true;
+function start(){if(!st)return;let c=st.c,cell=null;const order=[...L.children],old=JSON.stringify([rowsOf(),S.layout?.out||[]]);
+// 표의 칸을 길게 누르면 그 항목만 꺼냄
+if(c.classList.contains('cell')){cell=c;const id=cell.dataset.edit;if(cell.matches('.none,.out')||!tcards[id])return;const h=document.createElement('div'),n=document.createElement('div');h.innerHTML=tcards[id];c=h.firstElementChild;n.className='rw r1';n.append(c);cell.closest('.rw').after(n);cell.classList.add('gone')}
+const r=c.getBoundingClientRect(),f=document.createElement('div'),w=document.createElement('div'),k=c.cloneNode(true);
+k.removeAttribute('data-edit');k.removeAttribute('tabindex');k.classList.remove('same');w.className='rw r'+c.parentElement.children.length;w.append(k);f.append(w);f.className='float';f.style.width=(r.width+20)+'px';f.setAttribute('aria-hidden','true');document.body.append(f);
+dragging={c,f,cell,order,old,into:false,ox:cell?r.width/2:st.x-r.left+10,oy:cell?r.height/2:st.y-r.top,px:st.x,py:st.y,lx:st.x,ly:st.y+scrollY,wait:0,rows:[...c.closest('.grp').querySelectorAll('.rw')].map(r=>[r,[...r.children]])};
+c.classList.add('slot');if(cell)target(dragging)?.();place();navigator.vibrate?.(12);skipClick=true;
 dragging.tick=setInterval(()=>{const d=dragging;if(!d)return;if(d.py<90)scrollBy(0,-12);else if(d.py>innerHeight-90)scrollBy(0,12);place()},16)}
 function end(e){clearTimeout(timer);st=null;const d=dragging;if(!d)return;clearInterval(d.tick);d.f.remove();d.c.classList.remove('slot');dragging=null;setTimeout(()=>skipClick=false,350);
-const fin=rowsOf();if(e.type==='pointercancel'||!ready||JSON.stringify(fin)===d.old)return render();
-const cu=S.layout||{type:'order'};put('layout',{...cu,type:'order',rows:fin.map(q=>q.join(','))}).then(()=>toast('배치를 바꿨어요.')).catch(()=>{toast('배치를 저장하지 못했어요.');render()})}
+if(e.type==='pointercancel'||!ready)return render();
+const id=d.c.dataset.edit,gone=new Set(S.layout?.out||[]);
+if(TBL.test(id)){if(d.into){gone.delete(id);const r=d.c.parentElement;d.c.remove();if(!r.children.length)r.remove()}else gone.add(id)}
+const fin=rowsOf(),out=[...gone];if(JSON.stringify([fin,out])===d.old||(d.cell&&d.into))return render();
+const cu=S.layout||{type:'order'};put('layout',{...cu,type:'order',rows:fin.map(q=>q.join(',')),out}).then(()=>toast('배치를 바꿨어요.')).catch(()=>{toast('배치를 저장하지 못했어요.');render()})}
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.c'))e.preventDefault()});
 document.addEventListener('touchmove',e=>{if(dragging)e.preventDefault()},{passive:false});
-document.addEventListener('pointerdown',e=>{const c=e.target.closest('.c[data-edit]');if(!c||!c.closest('#list')||e.button>0||$('dlg').open)return;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.cell[data-edit]')||e.target.closest('.c[data-edit]');if(!c||!c.closest('#list')||e.button>0||$('dlg').open)return;
 st={c,id:e.pointerId,x:e.clientX,y:e.clientY};clearTimeout(timer);timer=setTimeout(start,450)});
 document.addEventListener('pointermove',e=>{if(dragging){dragging.px=e.clientX;dragging.py=e.clientY;return}if(st&&Math.hypot(e.clientX-st.x,e.clientY-st.y)>8){clearTimeout(timer);st=null}});
 document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)}

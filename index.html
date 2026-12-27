@@ -107,6 +107,13 @@ dialog button.sw{width:40px;height:22px;min-height:22px;padding:0 2px;border:0;b
 .py{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line)}#kid .py .rr{border:0;flex:1}#kid .tk{flex:none;width:26px;height:26px;border:1.5px solid var(--sub);border-radius:50%;display:grid;place-items:center;position:relative}.tk::after{content:"";position:absolute;inset:-9px}.tk svg{width:16px;height:16px;fill:none;stroke:var(--card);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}#kid .py.ok .tk{background:var(--ac);border-color:var(--ac)}.ok .tk svg{opacity:1}#kid .py.ok .rr{color:var(--sub)}.py em{font-variant-numeric:tabular-nums}.py:not(.ok) em{color:var(--ink)}.py b i{font-style:normal;font-size:11px;font-weight:500;color:var(--ac);background:var(--tn2);border-radius:6px;padding:1px 5px;margin-left:6px}
 #kidB h3 span{float:right;font-weight:500;font-size:13px;color:var(--sub)}#kidB{--tn2:light-dark(#E1EAFC,#22335A)}#kidB dl.tot{margin:10px 0 0;padding:0;background:none}#kidB dl.tot div{grid-template-columns:1fr auto}
 .exp{display:flex;justify-content:center;margin:24px 0 8px}#exp{font-size:13px;color:var(--sub)}#exp[hidden]{display:none}
+/* 다듬기 */
+.grp{padding:2px 0 4px}.grp h2{font-size:13px;font-weight:700;color:var(--ac);padding:12px 16px 0;letter-spacing:0;display:block}
+.n.soon,#kidB .hero .n.soon{color:var(--hot)}.n.soon{background:color-mix(in srgb,var(--hot) 11%,transparent);border-radius:10px;padding:0 9px}.r1 .c>.n.soon{justify-self:end}:is(.r2,.r3,.r4) .c>.n.soon{justify-self:start;padding:0 7px}
+#kidB.p-child{--ac:light-dark(#B84F0C,#FFA266);--tn2:light-dark(#FCE9DA,#4A2F1C)}#kidB.p-dad{--ac:light-dark(#2B5FD9,#7FA6FF);--tn2:light-dark(#E1EAFC,#22335A)}#kidB.p-mom{--ac:light-dark(#C2364F,#FF97A6);--tn2:light-dark(#FBE1E6,#4A242C)}#kidB.hou{--ac:light-dark(#0C7A67,#4CC9AF);--tn2:light-dark(#D9F0EA,#1B423A)}#kidB.lif{--ac:light-dark(#A84270,#EE93B8);--tn2:light-dark(#F9E1EB,#48273A)}#kidB.ann,#kidB.fam{--ac:light-dark(#7A4FCF,#B79BF5);--tn2:light-dark(#EAE2FA,#35294F)}
+#dlg .fr label{align-content:end}#dlg label .th{min-height:20px}
+#dlg form .row:has(#save){flex-wrap:nowrap}#dlg #save{flex:2}#dlg #cancel{flex:1}#dlg #cancel{border-color:color-mix(in srgb,currentColor 45%,transparent)}#dlg #del{flex:0 0 auto;border-color:transparent;color:var(--hot)}
+#dlg .pk h3{margin:0 0 6px}#dlg .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#dlg .tiles .tile:last-child:nth-child(odd){grid-column:1/-1}#dlg .tile{justify-content:flex-start;width:100%}
 </style>
 <div id="note" role="status" hidden></div>
 <div class="wrap">
@@ -187,7 +194,8 @@ item:['디데이',[[['name','제목','text','예: 결혼기념일',1]],[['mode',
 FORMS.item[1].unshift([['cat','카테고리','cat']]);
 let S={},db=null,ready=false,cur=null,undoDoc=null,tt,hid=false;try{hid=localStorage.hideMoney==='1'}catch{}
 const money=m=>hid?'●●●':won(m),days=n=>fmt(n)+'<small>일</small>';
-const card=(o,w=whoOf(o.k))=>`<div class="c${w==='all'?'':' p-'+w}" role="button" tabindex="0" data-edit="${esc(o.k)}">${o.ic}<div class="b"><div class="t">${w==='all'?'':`<b class="tag">${esc(pnm(w))}</b>`}<span>${esc(o.title)}</span></div>${o.s?`<div class="s1">${esc(o.s)}</div>`:''}</div><div class="n ${o.nc||''}">${o.n}</div>${o.p!=null?`<div class="pb"><div class="bar"><i style="width:${o.p}%"></i>${(o.dots||[]).map(d=>`<b class="pdot${d.done?' on':''}" style="left:${d.left}%" title="${esc(d.name)}"></b>`).join('')}</div><span>${o.p}%</span></div>`:''}</div>`;
+const soon=n=>/^D-(DAY|[1-7])$/.test(n);
+const card=(o,w=whoOf(o.k))=>`<div class="c${w==='all'?'':' p-'+w}" role="button" tabindex="0" data-edit="${esc(o.k)}">${o.ic}<div class="b"><div class="t">${w==='all'?'':`<b class="tag">${esc(pnm(w))}</b>`}<span>${esc(o.title)}</span></div>${o.s?`<div class="s1">${esc(o.s)}</div>`:''}</div><div class="n ${soon(o.n)?'soon':o.nc||''}">${o.n}</div>${o.p!=null?`<div class="pb"><div class="bar"><i style="width:${o.p}%"></i>${(o.dots||[]).map(d=>`<b class="pdot${d.done?' on':''}" style="left:${d.left}%" title="${esc(d.name)}"></b>`).join('')}</div><span>${o.p}%</span></div>`:''}</div>`;
 const EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>';
 
 // ── 아이 기록 화면 ─────────────────────────────
@@ -256,7 +264,7 @@ ${ref?`<p class="leg2"><i></i>또래 ${S.child.sex==='f'?'여아':'남아'} 3~97
 ${pc>0?`<div class="pc"><p>또래 100명을 작은 순서로 세우면 <b>${pc}번째</b></p><div class="pt"><i style="left:${pc}%"></i></div><div class="ax"><span>작은 편</span><span>중간</span><span>큰 편</span></div></div>`:''}`}
 function strip(kind,label){return `<div class="stp"><span>${label}</span><div>${stages(kind).map(x=>`<button type="button" class="dot ${x.state}" data-st="${kind}:${x.i}" aria-label="${stName(x)} ${x.state==='done'?'완료':x.state==='now'?'지금 받을 때':x.state==='next'?'예정':'기록 없음'}">${x.i+1}</button>`).join('')}</div></div>`}
 const row=(a,title,sub,end)=>`<button type="button" class="rr" ${a}><span><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span><em>${end}</em></button>`;
-function drawKid(){$('kidAdd').textContent=tab.startsWith('v:')?'수정':tab==='home'?'+ 납부':'+ 기록';if(tab.startsWith('v:'))return drawView(tab.slice(2));if(tab==='home')return drawHome();if(tab!=='child')return drawPerson();const c=S.child,box=$('kidB');
+function drawKid(){$('kidB').className=tab==='home'?'hou':tab.startsWith('v:')?(d=>d?.type==='deal'?'hou':d?.type==='item'?catOf(d.type,d.cat):'lif')(rec0(tab.slice(2))):'p-'+tab;$('kidAdd').textContent=tab.startsWith('v:')?'수정':tab==='home'?'+ 납부':'+ 기록';if(tab.startsWith('v:'))return drawView(tab.slice(2));if(tab==='home')return drawHome();if(tab!=='child')return drawPerson();const c=S.child,box=$('kidB');
 if(!c?.start){$('kidT').textContent='아이 기록';box.innerHTML=tabs3()+`<section>${line('data-basic','아이 태어난 날을 넣어 주세요','','<u>입력</u>')}</section>`;return}
 const b=c.start,t=today(),e=S.school?.end||entry(b),p=pct(b,e),nx=pending(),ex=recs('exam'),dn=recs('dental'),vc=recs('vac'),vs=recs('visit'),gr=recs('growth');
 $('kidT').textContent=`${c.name||'우리 아이'} 기록`;
@@ -368,7 +376,7 @@ const rcls=ids=>{const ty=ids.map(i=>S[i]?.type);return`rw r${ids.length}${ty.ev
 const TBL=/^(chk-(dad|mom)|pass-(child|dad|mom)|health)$/;let tcards={};
 function table(has,taken){const ROWS=[['검진',I.health,{dad:'chk-dad',mom:'chk-mom',child:'health'}],['여권',I.pass,{dad:'pass-dad',mom:'pass-mom',child:'pass-child'}]].filter(r=>Object.values(r[2]).some(i=>has.has(i))),who=['dad','mom','child'].filter(w=>ROWS.some(r=>has.has(r[2][w])));
 const cell=(id,w,label)=>{const o=has.get(id),kind=o?'':taken.has(id)&&tcards[id]?' out':' none',sub=!o||label==='여권'?'':id==='health'?o.title.replace('검진',''):o.title.replace('검진 ','');
-return `<div class="cell p-${w}${kind}" role="button" tabindex="0" data-edit="${id}" aria-label="${esc(pnm(w))} ${label}">${o?`<b class="n ${o.nc||''}">${o.n}</b>${sub?`<small>${esc(sub)}</small>`:''}`:kind===' out'?'<small>따로 둠</small>':'—'}</div>`};
+return `<div class="cell p-${w}${kind}" role="button" tabindex="0" data-edit="${id}" aria-label="${esc(pnm(w))} ${label}">${o?`<b class="n ${soon(o.n)?'soon':o.nc||''}">${o.n}</b>${sub?`<small>${esc(sub)}</small>`:''}`:kind===' out'?'<small>따로 둠</small>':'—'}</div>`};
 return `<div class="c tblc" data-edit="tbl"><div class="tg" style="--cols:${who.length}"><span></span>${who.map(w=>`<span class="p-${w}"><b class="tag">${esc(pnm(w))}</b></span>`).join('')}${ROWS.map(([label,ic,m])=>`<span class="rl">${ic}${label}</span>${who.map(w=>cell(m[w],w,label)).join('')}`).join('')}</div></div>`}
 // 같은 사람 카드가 이어지면 이름표는 첫 카드에만
 function names(){for(const g of $('list').children){let prev=null;for(const r of g.querySelectorAll('.rw')){if(r.hidden)continue;const c=r.children.length===1?r.firstElementChild:null,w=c?.className.match(/\bp-\w+/)?.[0]||null;[...r.children].forEach(x=>x.classList.toggle('same',!!c&&!!w&&w===prev));prev=w}}}
@@ -405,7 +413,7 @@ if(byId.has('tbl')&&!saved.includes('tbl')){const i=saved.findIndex(q=>q.split('
 for(const q of saved){const ids=q.split(',').filter(i=>byId.has(i)&&!used.has(i)).slice(0,4);ids.forEach(i=>used.add(i));if(ids.length)putRow(ids)}
 for(const i of byId.keys())if(!used.has(i)){used.add(i);putRow([i])}
 const row=q=>`<div class="${rcls(q.map(o=>o[1]))}">${q.map(o=>o[2]).join('')}</div>`;
-$('list').innerHTML=[...grps].map(([k,G])=>`<section class="grp ${k}" aria-label="${CATS.find(x=>x[0]===k)[1]}">${k==='lif'?`<h2>${I.tel}생활·계약</h2>`:''}${G.map(row).join('')}${k==='fam'&&[...taken].some(i=>tcards[i])?'<button type="button" class="tback">뺀 항목 표에 다시 넣기</button>':''}</section>`).join('');$('empty').hidden=!!out.length||!ready;
+$('list').innerHTML=[...grps].map(([k,G])=>`<section class="grp ${k}" aria-label="${CATS.find(x=>x[0]===k)[1]}"><h2>${CATS.find(x=>x[0]===k)[1]}</h2>${G.map(row).join('')}${k==='fam'&&[...taken].some(i=>tcards[i])?'<button type="button" class="tback">뺀 항목 표에 다시 넣기</button>':''}</section>`).join('');$('empty').hidden=!!out.length||!ready;
 names();
 $('hide').innerHTML=EYE+(hid?'<path d="M4 4l16 16"/>':'')+'</svg>';$('hide').setAttribute('aria-pressed',hid);
 if($('kid').open)drawKid();
@@ -564,7 +572,7 @@ const fix=r=>{if(!r.children.length)r.remove();else r.className=rcls([...r.child
 function move(change){const els=[...L.querySelectorAll('.c')],from=els.map(e=>e.getBoundingClientRect());els.forEach(e=>e.getAnimations().forEach(a=>a.cancel()));change();names();if(still.matches)return;
 els.forEach((e,i)=>{const q=e.getBoundingClientRect(),x=from[i].left-q.left,y=from[i].top-q.top;if(x||y)e.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:170,easing:'ease-out'})})}
 // 묶음째 옮길 때는 지나오며 바뀐 묶음 안 배치를 되돌림
-function restore(d){const G=d.c.closest('.grp');G.querySelectorAll('.rw').forEach(r=>r.remove());for(const[r,k]of d.rows){r.append(...k);G.append(r);fix(r)}}
+function restore(d){const G=d.c.closest('.grp');G.querySelectorAll('.rw').forEach(r=>r.remove());for(const[r,k]of d.rows){r.append(...k);G.insertBefore(r,G.querySelector('.tback'));fix(r)}}
 // 손가락 위치에 맞는 새 배치 (바꿀 것이 없으면 null)
 function target(d){const c=d.c,px=d.px,py=d.py,G=c.closest('.grp'),R=c.parentElement,inside=e=>{const q=e.getBoundingClientRect();return px>=q.left&&px<=q.right&&py>=q.top&&py<=q.bottom};
 const T=G.querySelector('.tblc');d.into=!!T&&T!==c&&TBL.test(c.dataset.edit)&&inside(T);T?.classList.toggle('into',d.into);

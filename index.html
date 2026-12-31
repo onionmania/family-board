@@ -76,6 +76,7 @@ label i{color:var(--hot);font-style:normal;margin-left:2px}
 #kidB .pxl b{color:var(--ink);font-weight:600}
 #kidB .pxb{display:flex;gap:14px;margin-top:8px}
 #kid .pxb button{color:var(--ac);font-weight:600;font-size:13px}
+#kid .pxgo:disabled{opacity:.45}
 #kid .pxgo{width:100%;min-height:44px;margin-top:8px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:600}
 #dlg .ap{padding:10px 0;border-top:1px solid var(--line)}
 #dlg .ap p{margin:0 0 6px}#dlg .ap small{color:var(--sub)}
@@ -159,6 +160,7 @@ const I={
 child:SV('0 0 420 345','<g fill="#3d9a5b"><rect class="leg b" x="150" y="258" width="34" height="74" rx="16"/><rect class="leg" x="246" y="256" width="34" height="76" rx="16"/></g><g class="bob"><path class="tail" fill="#55b970" d="M140 172Q70 205 14 152Q24 236 132 262Z"/><path fill="#55b970" d="M225 180Q278 165 276 92Q300 60 338 100Q346 226 262 268Z"/><ellipse cx="192" cy="222" rx="96" ry="66" fill="#55b970"/><path fill="#d9f2b4" d="M118 252Q180 268 252 244Q262 236 270 226Q262 288 192 288Q142 288 118 252Z"/><ellipse cx="322" cy="92" rx="62" ry="44" fill="#55b970"/><g fill="#3d9a5b"><circle cx="150" cy="205" r="11"/><circle cx="236" cy="212" r="10"/></g><g class="blink"><circle cx="330" cy="80" r="11" fill="#17303d"/></g><path d="M338 110Q356 122 374 106" fill="none" stroke="#17303d" stroke-width="4" stroke-linecap="round"/><rect x="112" y="112" width="34" height="50" rx="13" fill="#ffd028"/><path fill="#e4404a" d="M136 170Q134 112 166 112Q198 112 196 170Z"/><path fill="#2a5b86" d="M140 160H192L206 204Q196 214 184 206L168 180Z"/><path class="wave" d="M190 134L222 100" stroke="#ffd9bd" stroke-width="13" stroke-linecap="round"/><path d="M186 140L206 118" stroke="#e4404a" stroke-width="16" stroke-linecap="round"/><circle cx="168" cy="78" r="37" fill="#ffd9bd"/><path fill="#3d2a22" d="M131 84Q124 34 170 34Q208 36 206 70Q186 70 178 56Q164 74 144 70Q142 84 131 84Z"/><g class="blink" fill="#17303d"><circle cx="172" cy="82" r="5"/><circle cx="194" cy="82" r="5"/></g><path d="M176 94Q184 103 192 94" fill="none" stroke="#17303d" stroke-width="4" stroke-linecap="round"/></g><g fill="#55b970"><rect class="leg" x="116" y="258" width="36" height="74" rx="17"/><rect class="leg b" x="214" y="258" width="36" height="74" rx="17"/></g>'),
 school:SV('0 0 100 84','<rect x="49" y="3" width="2" height="20" fill="#7a5a3a"/><path class="flag" d="M51 4H68L63 9.500L68 15H51Z" fill="#e4404a"/><rect x="6" y="38" width="88" height="44" fill="#fff6e6"/><rect x="6" y="38" width="88" height="6" fill="#c9553d"/><rect x="34" y="42" width="32" height="40" fill="#fff"/><path d="M30 42L50 24L70 42Z" fill="#d9674d"/><circle cx="50" cy="51" r="6" fill="#ffd028" stroke="#17303d" stroke-width="2"/><path d="M43 82V69Q43 63 50 63Q57 63 57 69V82Z" fill="#2a78a8"/><g fill="#7cc9ec"><rect x="11" y="50" width="16" height="11"/><rect x="73" y="50" width="16" height="11"/><rect x="11" y="66" width="16" height="11"/><rect x="73" y="66" width="16" height="11"/></g>'),
 home:SV('0 0 100 84','<g class="smoke" fill="#fff" stroke="#17303d22"><circle cx="72" cy="14" r="4"/><circle cx="72" cy="14" r="5"/><circle cx="72" cy="14" r="3.500"/></g><rect x="66" y="17" width="9" height="20" fill="#9a4634"/><rect x="18" y="38" width="64" height="42" fill="#fff8ec"/><path d="M8 40L50 8L92 40Z" fill="#c23b3f"/><path d="M42 80V64Q42 56 50 56Q58 56 58 64V80Z" fill="#2f6f94"/><g fill="#ffd84d" stroke="#a8643f" stroke-width="2"><rect x="24" y="52" width="14" height="14"/><rect x="62" y="52" width="14" height="14"/></g><path d="M0 81H100" stroke="#7fbf68" stroke-width="6"/>'),
+filter:SV('0 0 100 100','<path fill="#3aa7e0" d="M50 8C50 8 20 44 20 64a30 30 0 0 0 60 0C80 44 50 8 50 8Z"/><path fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" d="M34 64a16 16 0 0 0 13 16"/>'),
 phone:SV('0 0 40 62','<g class="bob"><rect x="3" y="3" width="34" height="56" rx="8" fill="#17303d" stroke="#fff" stroke-width="2"/><rect x="8" y="9" width="24" height="42" rx="3" fill="#8ed8f8"/><circle cx="15" cy="27" r="2.500" fill="#17303d"/><circle cx="25" cy="27" r="2.500" fill="#17303d"/><path d="M15 34Q20 39 25 34" fill="none" stroke="#17303d" stroke-width="2.500" stroke-linecap="round"/></g>'),
 bus:'<svg viewBox="0 0 112 62" aria-hidden="true"><g class="wheel"><rect x="2" y="4" width="106" height="46" rx="11" fill="#ffc414"/><g fill="#d5f2fd"><rect x="10" y="14" width="19" height="15" rx="3"/><rect x="34" y="14" width="19" height="15" rx="3"/><rect x="58" y="14" width="19" height="15" rx="3"/><path d="M84 14H99Q104 16 105 29H84Z"/></g><rect x="2" y="36" width="106" height="4" fill="#17303d"/><g fill="#17303d"><circle cx="28" cy="51" r="10"/><circle cx="84" cy="51" r="10"/></g><g fill="#fff"><circle cx="28" cy="51" r="4"/><circle cx="84" cy="51" r="4"/></g></g></svg>',
 pin:'<svg viewBox="0 0 40 62" aria-hidden="true"><g class="bob"><rect x="3" y="3" width="34" height="56" rx="8" fill="#17303d" stroke="#fff" stroke-width="3"/><rect x="8" y="9" width="24" height="42" rx="3" fill="#8ed8f8"/></g></svg>'};
@@ -172,7 +174,7 @@ heart:['하트','<path fill="#e4404a" d="M50 88Q8 58 10 34Q14 12 34 14Q46 16 50 
 gift:['선물','<rect x="16" y="42" width="68" height="46" rx="4" fill="#4aa8d0"/><rect x="10" y="30" width="80" height="18" rx="4" fill="#2f86ad"/><rect x="43" y="30" width="14" height="58" fill="#ffc414"/><path fill="none" stroke="#ffc414" stroke-width="7" d="M50 30Q20 26 28 13Q42 6 50 30Q58 6 72 13Q80 26 50 30Z"/>'],
 star:['별','<path fill="#ffc414" stroke="#d99500" stroke-width="3" stroke-linejoin="round" d="M50 8L62 36L92 39L69 59L76 89L50 73L24 89L31 59L8 39L38 36Z"/><g fill="#17303d"><circle cx="42" cy="50" r="4"/><circle cx="58" cy="50" r="4"/></g><path d="M43 59Q50 66 57 59" stroke="#17303d" stroke-width="3" fill="none" stroke-linecap="round"/>']};
 
-const CATS=[['fam','가족'],['hou','집'],['lif','생활·계약'],['ann','기념일']],OLDCAT={tel:'lif',mon:'lif',trp:'ann',etc:'ann'},isTel=t=>t==='phone'||t==='net',catOf=(t,c)=>{if(t!=='item')return DEFCAT[t];c=OLDCAT[c]||c;return CATS.some(x=>x[0]===c)?c:DEFCAT[t]},DEFCAT={child:'fam',school:'fam',home:'hou',newhome:'hou',deal:'hou',phone:'lif',net:'lif',item:'ann',car:'lif',pass:'fam',person:'fam',chk:'fam',who:'fam'},SINGLE=['child','home','newhome'];
+const CATS=[['fam','가족'],['hou','집'],['lif','생활·계약'],['ann','기념일']],OLDCAT={tel:'lif',mon:'lif',trp:'ann',etc:'ann'},isTel=t=>t==='phone'||t==='net',catOf=(t,c)=>{if(t!=='item')return DEFCAT[t];c=OLDCAT[c]||c;return CATS.some(x=>x[0]===c)?c:DEFCAT[t]},DEFCAT={child:'fam',school:'fam',home:'hou',newhome:'hou',deal:'hou',phone:'lif',net:'lif',filter:'lif',item:'ann',car:'lif',pass:'fam',person:'fam',chk:'fam',who:'fam'},SINGLE=['child','home','newhome'];
 I.home=(()=>{let w='',i=0;const W=(x,y,a,b)=>{const lit=i%5===1;w+=`<rect${lit?` class="win" style="animation-delay:${(i%4)*.7}s"`:''} x="${x}" y="${y}" width="${a}" height="${b}" fill="${lit?'#ffd84d':'#7cc9ec'}"/>`;i++};
 for(let r=0;r<5;r++)for(let c=0;c<3;c++)W(47+c*10,17+r*10,7,6);for(let r=0;r<4;r++)for(let c=0;c<2;c++)W(13+c*12,36+r*10,8,6);W(86,50,5,5);W(86,60,5,5);
 return SV('0 0 100 84',`<rect x="8" y="30" width="30" height="50" fill="#f0d3bd"/><rect x="8" y="30" width="30" height="4" fill="#d9b394"/><rect x="42" y="10" width="38" height="70" fill="#e6bd9c"/><rect x="42" y="10" width="38" height="4" fill="#c99a78"/><rect x="60" y="3" width="2" height="8" fill="#8a6a50"/><rect x="82" y="44" width="12" height="36" fill="#f0d3bd"/>${w}<rect x="55" y="66" width="14" height="14" fill="#2f6f94"/><path d="M0 81H100" stroke="#7fbf68" stroke-width="6"/>`)})();
@@ -200,6 +202,7 @@ car:['자동차',[[['name','차 이름','text','예: 쏘렌토',1]],[['ins','보
 phone:['모바일',[[['owner','누구 폰','text','나']],[['carrier','통신사','text','예: 헬로모바일'],['plan','요금제명','text']],[['start','가입한 날',D,,1],['end','갈아탈 날',D,,1]],[['fee','지금 요금','money'],['fee2','할인 뒤 요금','money']],[['call','통화','text','무제한'],['sms','문자','text','무제한']],[['dmode','데이터','dmode']],[['net','망','select',[['','선택'],['SKT망','SKT망'],['KT망','KT망'],['LG U+망','LG U+망']]],['gen','세대','select',[['','선택'],['5G','5G'],['LTE','4G (LTE)']]]]]],
 net:['인터넷',[[['name','이름','text','집 인터넷'],['carrier','통신사','isp']],[['plan','상품명','text'],['speed','속도','select',[['','선택'],['100M','100메가'],['500M','500메가'],['1G','1기가'],['2.5G','2.5기가'],['5G','5기가'],['10G','10기가']]]],[['start','가입한 날',D,,1],['end','약정 끝나는 날',D,,1]],[['fee','월 요금','money'],['gift','받은 사은품 (원)','money']],[['bundle','결합 할인 항목','text','예: 휴대폰 2대 결합'],['bundleFee','월 할인 금액 (원)','money','예: 11,000']],[['memo','메모','text','예: 위약금, 고객센터 번호']]]],
 deal:['주택',[[['name','집 이름','text','예: 첫 번째 집',1]],[['start','매수일',D],['buy','매수가 (원)','man','5억이면 500,000,000']],[['tax','취득세+교육세 (원)','man','자동 계산·수정 가능'],['fee','매수 중개보수 (원)','man']],[['interior','인테리어 비용 (원)','man']],[['end','매도일',D],['sell','매도가 (원)','man','안 팔았으면 비우기']],[['sfee','매도 중개보수 (원)','man']],[['loanOn','주택담보대출','sw']],[['bank','은행','text'],['loan','대출금 (원)','man']],[['loanStart','대출 실행일',D],['years','대출 기간 (년)',N]],[['firstPay','첫 원금 납입일',D],['unit','회당 원금 (원)','man','비우면 자동']],[['rate','처음 금리 (연 %)',N],['fixYears','고정 기간 (년)',N,'전부 고정이면 비움']],[['cycle','변동 주기 (개월)',N,'6'],['grace','거치 기간 (개월)',N]],[['method','상환 방식','select',[['','원리금균등'],['principal','원금균등'],['bullet','만기일시']]],['prepaid','중도상환 합계 (원)','man']],[['vrates','변동 금리','vr']]]],
+filter:['정수기 필터',[[['name','이름 (비우면 정수기 필터)','text','정수기 필터']],[['last','마지막 교체일',D,,1],['months','교체 주기 (개월)',N,'6']],[['memo','메모','text','예: 업체 연락처, 필터 종류']]]],
 item:['디데이',[[['name','제목','text','예: 결혼기념일',1]],[['mode','어떻게 셀까요','select',[['until','그날까지 남은 날'],['since','그날부터 지난 날'],['yearly','매년 돌아오는 날']]]],[['date','날짜',D,,1],['from','시작한 날 (백분율용)',D]],[['art','그림','select',Object.entries(ART).map(([k,v])=>[k,v[0]])]]]]};
 
 FORMS.item[1].unshift([['cat','카테고리','cat']]);
@@ -315,6 +318,7 @@ if(b.id==='kidAdd'){cur=null;cal=null;activeK=null;$('f').classList.remove('sec'
 if(a.met){met=a.met;sel=null;return drawKid()}
 if(a.pt){sel=+a.pt;return drawKid()}
 if(a.view){sel2=sel2===a.view?null:a.view;return drawKid()}
+if('swap' in a){const id=tab.slice(2),old=S[id];return put(id,{...old,last:iso(today())}).then(()=>{undoDoc=[id,old];drawKid();toast('교체한 날을 오늘로 바꿨어요.',1)},()=>toast('저장하지 못했어요.'))}
 if('apt' in a)return openApt(tab.slice(2));
 if('aptx' in a){const id=tab.slice(2),x={...rec0(id)};APT_KEYS.forEach(k=>delete x[k]);return put(id,x).then(drawKid,()=>toast('저장하지 못했어요.'))}
 if(a.ed)return openForm(a.ed,S[a.ed].kind);
@@ -370,7 +374,9 @@ const SECT={deal:[['살 때',['start','buy','tax','fee','interior']],['팔 때',
 phone:[['요금',['carrier','plan','fee','fee2']],['기간',['start','end']],['제공량',['dmode','call','sms','net','gen']]],
 net:[['상품',['carrier','plan','speed']],['기간',['start','end']],['요금',['fee','gift','bundle','bundleFee']],['메모',['memo']]],
 car:[['보험',['ins','insFee','insEnd']],['점검',['chk','oil','oilM']],['메모',['memo']]],
-item:[['날짜',['date','from','mode']]]};
+item:[['날짜',['date','from','mode']]],
+filter:[['교체',['last','months','memo']]]};
+const nextFilter=d=>addM(d.last,Math.round(+d.months)>0?Math.round(+d.months):6);
 const rec0=id=>{const d=S[id];return !d?null:id==='home'&&d.type!=='deal'?{...d,type:'deal',name:d.name||'지금 집'}:d};
 // ── 지금 사는 집의 실거래가 (웹에서만, 서울·경기·인천) ───────────
 const APT_API='https://tjdpsdowefosfttecwtt.supabase.co/functions/v1/apt-trades';
@@ -434,14 +440,14 @@ const u=(f[1].match(/\((개월|년|연 %)\)$/)||[])[1];if(u)return v+(u==='연 %
 function drawView(id){const d=rec0(id);if(!d){$('kid').close();return}const t=d.type,sold=t==='deal'&&!!d.end;
 $('kidT').textContent=t==='phone'?`${d.owner||'나'} 모바일`:d.name||(t==='net'?'집 인터넷':FORMS[t][0]);
 const c=[...document.querySelectorAll('#list .c')].find(x=>x.dataset.edit===id),n=c?.querySelector('.n'),sub=c?.querySelector('.s1')?.textContent||'',pb=c?.querySelector('.pb')?.outerHTML||'';
-const head=t==='deal'?(sold?(d.sell>0&&d.buy>0?'매도 수익':'보유한 기간'):worth(d)&&d.buy>0?'매수가보다':''):t==='phone'?'갈아탈 날까지':t==='net'?'약정 끝까지':'';
+const head=t==='deal'?(sold?(d.sell>0&&d.buy>0?'매도 수익':'보유한 기간'):worth(d)&&d.buy>0?'매수가보다':''):t==='phone'?'갈아탈 날까지':t==='net'?'약정 끝까지':t==='filter'?'필터 교체까지':'';
 const fields=Object.fromEntries(FORMS[t][1].flat().map(f=>[f[0],f]));
 const x=t==='deal'&&d.loanOn!==''&&d.loanStart?loanCalc(d,sold?d.end:iso(today())):null;
 const cards=(SECT[t]||[]).map(([name,keys])=>{const L=keys.filter(k=>fields[k]&&k!=='loanOn'&&!(name==='대출'&&d.loanOn==='')).map(k=>[fields[k][1].replace(/ \((원|개월|년|연 %)\)$/,''),show1(d,fields[k])]).filter(r=>r[1]);
 if(name==='대출'&&x)L.unshift([sold?'매도일 잔액':'남은 잔액',money(Math.round(x.left))]);
 if(name==='팔 때'&&!sold&&pxKey(d))return'';
 return L.length?`<section><h3>${name}</h3><dl class="tot">${L.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></section>`:''}).join('');
-$('kidB').innerHTML=`<section class="hero ${t==='deal'?'hou':t==='item'?catOf(t,d.cat):'lif'}">${head?`<small>${head}</small>`:''}<div class="n ${n?.className.replace(/^n ?/,'')||''}">${n?n.innerHTML:''}</div>${sub?`<small>${esc(sub)}</small>`:''}${pb}</section>`+(t==='deal'?pxSection(d):'')+cards}
+$('kidB').innerHTML=`<section class="hero ${t==='deal'?'hou':t==='item'?catOf(t,d.cat):'lif'}">${head?`<small>${head}</small>`:''}<div class="n ${n?.className.replace(/^n ?/,'')||''}">${n?n.innerHTML:''}</div>${sub?`<small>${esc(sub)}</small>`:''}${pb}</section>`+(t==='deal'?pxSection(d):'')+cards+(t==='filter'?`<button type="button" class="pxgo" data-swap ${d.last===iso(today())?'disabled':''}>${d.last===iso(today())?'오늘 교체했어요':'오늘 교체했다고 기록'}</button>`:'')}
 function openTab(k){tab=k;sel=sel2=vsel=null;drawKid();if(!$('kid').open)$('kid').showModal();$('kidB').scrollTop=0}
 function carDues(d){const L=[];if(d.insEnd)L.push(['보험 만기',d.insEnd,pct(addM(d.insEnd,-12),d.insEnd),'보험']);if(d.chk)L.push(['정기검사',d.chk,null,'검사']);if(d.oil){const z=addM(d.oil,Math.round(+d.oilM)>0?Math.round(+d.oilM):12);L.push(['엔진오일',z,pct(d.oil,z),'엔진오일'])}return L.sort((a,b)=>a[1]<b[1]?-1:1)}
 
@@ -468,6 +474,7 @@ for(const k of['dad','mom']){const L=scr(k);if(!L)continue;const y=w.getFullYear
 for(const k in PS){const d=S['pass-'+k];if(!d?.end)continue;const n=num(d.end)-t;add({type:'pass'},{k:'pass-'+k,ic:I.pass,title:'여권',n:dday(n),nc:n<=180?'up':'',s:ko(d.end),p:d.start?pct(d.start,d.end):null})}
 const nh=S.newhome;if(nh?.end){const p=pct(nh.start,nh.end),x=nextPay();add(nh,{k:'newhome',ic:newIc(),title:`${nh.name||'새집'} 입주`,n:dday(num(nh.end)-t),s:x?`${x.name} ${dday(num(x.date)-t)}`:'',p,dots:payDots(nh,t)})}
 const all=Object.entries(S).map(([id,d])=>id==='home'&&d.type!=='deal'?{...d,id,type:'deal',name:d.name||'지금 집'}:{...d,id});
+all.filter(d=>d.type==='filter'&&d.last).sort((a,b)=>nextFilter(a)<nextFilter(b)?-1:1).forEach(f=>{const z=nextFilter(f),n=num(z)-t;add(f,{k:f.id,ic:I.filter,title:f.name||'정수기 필터',n:dday(n),nc:n<=0?'up':'',s:`${ko(z)} 교체`,p:pct(f.last,z)})});
 all.filter(d=>d.type==='net').sort((a,b)=>(a.end||'')<(b.end||'')?-1:1).forEach(f=>add(f,{k:f.id,ic:'',title:f.name||'집 인터넷',n:dday(num(f.end)-t),p:pct(f.start,f.end)}));
 all.filter(d=>d.type==='phone').sort((a,b)=>(a.end||'')<(b.end||'')?-1:1).forEach(f=>add(f,{k:f.id,ic:'',title:f.owner||'나',n:dday(num(f.end)-t),p:pct(f.start,f.end)}));
 all.filter(d=>d.type==='deal').sort((a,b)=>(a.start||'')<(b.start||'')?1:-1).forEach(d=>{const sold=!!d.end,priced=sold&&d.sell>0&&d.buy>0,g=(d.sell||0)-(d.buy||0)-(d.tax||0)-(d.interior||0)-(d.fee||0)-(d.sfee||0)-(d.cost||0),held=d.start?(d.end?num(d.end):t)-num(d.start)+1:0;
@@ -598,7 +605,7 @@ for(const el of[...f.children]){if(el.id==='err'||el.id==='cal'||el.classList.co
 if(el.classList.contains('fr')){const k=el.querySelector('[id^="f-"]')?.id.slice(2),hit=S0.find(([,keys])=>keys.includes(k));now=hit?boxes.get(hit[0]):top}now.appendChild(el)}
 const end=$('err');if(top.children.length)f.insertBefore(top,end);for(const e of boxes.values())if(e.children.length>1)f.insertBefore(e,end)}
 function openPicker(){cur=null;cal=null;activeK=null;$('dlgT').textContent='무엇을 추가할까요?';
-const T=[['child','아이 태어난 날',I.child,!S.child],['who','건강검진·여권',I.health,1],['deal','주택',I.home,1],['newhome','새로 입주할 집',newIc(40),!S.newhome],['car','자동차',I.car,1],['phone','모바일',I.phone,1],['net','인터넷',I.net,1],['item','디데이',SV('0 0 100 100',ART.star[1]),1]];
+const T=[['child','아이 태어난 날',I.child,!S.child],['who','건강검진·여권',I.health,1],['deal','주택',I.home,1],['newhome','새로 입주할 집',newIc(40),!S.newhome],['car','자동차',I.car,1],['phone','모바일',I.phone,1],['net','인터넷',I.net,1],['filter','정수기 필터',I.filter,1],['item','디데이',SV('0 0 100 100',ART.star[1]),1]];
 $('f').classList.remove('sec');$('f').innerHTML=CATS.map(([k,n])=>{const L=T.filter(x=>x[3]&&DEFCAT[x[0]]===k);return L.length?`<section class="pk ${k}"><h3>${n}</h3><div class="tiles">${L.map(([t,n,ic])=>`<button type="button" class="tile ${k}" data-pick="${t}">${ic}<span>${n}</span></button>`).join('')}</div></section>`:''}).join('')+`<div class="row"><button type="button" id="cancel">취소</button></div>`;if(!$('dlg').open)$('dlg').showModal()}
 function toast(m,u){($('kid').open?$('kid'):document.body).appendChild($('toast'));$('toast').firstChild.textContent=m;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,u?8000:3500)}
 async function put(id,doc){if(db)await(doc?db.doc('board/'+id).set(doc):db.doc('board/'+id).delete());if(doc)S[id]=doc;else delete S[id];render()}
@@ -633,7 +640,7 @@ const d=$('ask'),y=$('askYes');let i=0,wait;
 const show=()=>{const[t,m,b]=Q[i];$('askT').textContent=t;$('askM').textContent=m;$('askN').textContent=`${i+1} / 3`;y.textContent=b;y.disabled=true;clearTimeout(wait);wait=setTimeout(()=>y.disabled=false,450);$('askNo').focus()};
 return new Promise(done=>{let ok=false;y.onclick=()=>{if(++i<3)return show();ok=true;d.close()};$('askNo').onclick=()=>d.close();d.onclose=()=>{clearTimeout(wait);done(ok)};d.showModal();show()})}
 $('dlgX').onclick=()=>$('dlg').close();
-$('undo').onclick=async()=>{try{if(undoDoc)await put(...undoDoc);undoDoc=null;$('toast').hidden=true}catch{toast('되돌리지 못했어요.')}};
+$('undo').onclick=async()=>{try{if(undoDoc)await put(...undoDoc);undoDoc=null;$('toast').hidden=true;if($('kid').open)drawKid()}catch{toast('되돌리지 못했어요.')}};
 $('add').onclick=()=>{if(!ready)return toast('기록을 불러오는 중이에요. 잠시만 기다려 주세요.');openPicker()};
 document.addEventListener('click',e=>{if(!e.target.closest('.tback')||!ready)return;put('layout',{...(S.layout||{type:'order'}),type:'order',out:[]}).then(()=>toast('표에 다시 넣었어요.')).catch(()=>toast('저장하지 못했어요.'))});
 $('hide').onclick=()=>{hid=!hid;try{localStorage.hideMoney=hid?'1':'0'}catch{}render()};
